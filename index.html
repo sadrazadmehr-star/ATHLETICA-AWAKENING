@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="ATHLETICA: AWAKENING — تمرین واقعی، پیشرفت در دنیای فانتزی">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>ATHLETICA: AWAKENING</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">A</div>
+      <div class="brand-copy"><strong>ATHLETICA</strong><span>AWAKENING</span></div>
+      <button class="icon-button" aria-label="اعلان‌ها">♢</button>
+    </header>
+
+    <main>
+      <section class="welcome-row">
+        <div><p class="eyebrow">به مسیرت ادامه بده</p><h1>بازگشت قهرمان</h1></div>
+        <div class="rank-chip"><span class="rank-dot"></span> تازه‌کار</div>
+      </section>
+
+      <section class="hero-card">
+        <div class="hero-art" aria-hidden="true">
+          <div class="moon"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+          <div class="hero-silhouette"><i></i><b></b><em></em></div>
+          <div class="hero-caption">THE AWAKENING BEGINS</div>
+        </div>
+        <div class="hero-info">
+          <div class="level-line"><span>LEVEL <b id="level">01</b></span><span id="xp-label">0 / 100 XP</span></div>
+          <div class="xp-track"><span id="xp-bar"></span></div>
+          <p>هر جلسه تمرین، قدمی در مسیر بیداری توست.</p>
+        </div>
+      </section>
+
+      <section class="section-heading"><div><p class="eyebrow">امروز</p><h2>وضعیت ماجراجویی</h2></div><span class="quiet-tag">بدون فشار، پیوسته</span></section>
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">✦</span><strong id="sessions">۰</strong><small>جلسه تمرین</small></article>
+        <article class="stat-card"><span class="stat-icon">⌁</span><strong id="minutes">۰</strong><small>دقیقه فعالیت</small></article>
+        <article class="stat-card"><span class="stat-icon">◇</span><strong id="streak">۰</strong><small>روز استمرار</small></article>
+      </section>
+
+      <section class="quest-card">
+        <div class="quest-top"><span class="quest-label">مأموریت پیشنهادی</span><span class="quest-reward" id="quest-reward">+۳۰ XP</span></div>
+        <h3>آغاز مسیر</h3>
+        <p>یک جلسه تمرین متناسب با توان امروزت ثبت کن.</p>
+        <div class="quest-bottom"><span>پیشرفت مأموریت</span><span id="quest-progress">۰٪</span></div>
+        <div class="quest-track"><span id="quest-bar"></span></div>
+      </section>
+
+      <section class="section-heading"><div><p class="eyebrow">آماده‌ای؟</p><h2>قدم بعدی</h2></div></section>
+      <button class="primary-action" id="start-training"><span class="play">▶</span><span><b>شروع تمرین</b><small>ثبت فعالیت واقعی و دریافت XP</small></span><span class="action-arrow">←</span></button>
+
+      <section class="section-heading world-heading"><div><p class="eyebrow">جهان بازی</p><h2>مقصد فعلی</h2></div><span class="quiet-tag">منطقه ۱ از ۲</span></section>
+      <article class="region-card">
+        <div class="region-art"><span class="region-mist"></span><span class="region-tower"></span><span class="region-tree">♠</span><span class="region-tree second">♠</span></div>
+        <div class="region-copy"><span class="region-status">منطقه آزاد</span><h3>The Silent Woods</h3><p>جنگل خاموش</p></div>
+        <span class="region-chevron">‹</span>
+      </article>
+      <article class="locked-region"><span>▣</span><div><b>The Forsaken Citadel</b><small>پس از شکست نگهبان جنگل آزاد می‌شود</small></div><span class="lock">قفل</span></article>
+    </main>
+
+    <nav class="bottom-nav" aria-label="ناوبری اصلی">
+      <button class="nav-item active" data-tab="home"><span>⌂</span><small>خانه</small></button>
+      <button class="nav-item" data-tab="training"><span>✧</span><small>تمرین</small></button>
+      <button class="nav-item" data-tab="world"><span>♧</span><small>جهان</small></button>
+      <button class="nav-item" data-tab="inventory"><span>▤</span><small>کوله‌پشتی</small></button>
+      <button class="nav-item" data-tab="character"><span>♙</span><small>شخصیت</small></button>
+    </nav>
+  </div>
+  <section class="modal-backdrop" id="training-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="training-title">
+      <div class="modal-heading"><div><p class="eyebrow">TRAINING SESSION</p><h2 id="training-title">تمرین خانگی امروز</h2></div><button class="close-button" id="close-training" aria-label="بستن">×</button></div>
+      <p class="modal-intro">یک برنامه سبک برای شروع؛ هر حرکت را آرام و در محدوده توان خودت انجام بده. لازم نیست همه حرکت‌ها را انتخاب کنی.</p>
+      <div class="warmup-note"><b>گرم‌کردن · ۳ تا ۵ دقیقه</b><span>راه رفتن آرام درجا و حرکت نرم مفاصل</span></div>
+      <div class="exercise-list">
+        <label class="exercise-row"><input class="exercise-check" type="checkbox" value="نشستن و برخاستن از صندلی"><span><b>نشستن و برخاستن از صندلی</b><small>۶ تا ۱۰ تکرار · با کنترل و بدون عجله</small></span></label>
+        <label class="exercise-row"><input class="exercise-check" type="checkbox" value="شنا روی دیوار"><span><b>شنا روی دیوار</b><small>۶ تا ۱۰ تکرار · بدن در یک خط</small></span></label>
+        <label class="exercise-row"><input class="exercise-check" type="checkbox" value="پل باسن"><span><b>پل باسن</b><small>۸ تا ۱۲ تکرار · حرکت آرام</small></span></label>
+        <label class="exercise-row"><input class="exercise-check" type="checkbox" value="حرکت دست و پای مخالف"><span><b>دست و پای مخالف (Bird Dog)</b><small>۴ تا ۶ تکرار برای هر سمت</small></span></label>
+      </div>
+      <p class="safety-note">بین حرکت‌ها استراحت کن. اگر درد، سرگیجه یا احساس ناخوشایند داشتی، تمرین را متوقف کن. روز استراحت هم بخشی از پیشرفت است.</p>
+      <label class="duration-label" for="duration">مدت فعالیت (دقیقه)</label><input id="duration" class="duration-input" type="number" min="1" max="240" value="15" inputmode="numeric">
+      <p class="form-message" id="form-message" aria-live="polite"></p>
+      <button class="primary-action modal-submit" id="save-session"><span class="play">✓</span><span><b>ثبت تمرین انجام‌شده</b><small>۵۰ XP برای جلسه + ۳۰ XP مأموریت روزانه</small></span></button>
+    </div>
+  </section>
+  <section class="modal-backdrop" id="result-modal" hidden><div class="modal-card result-card" role="dialog" aria-modal="true"><div class="result-emblem">✦</div><p class="eyebrow">SESSION COMPLETE</p><h2>قدم دیگری برداشتی</h2><strong id="result-xp">+۸۰ XP</strong><p id="result-detail"></p><button class="primary-action modal-submit" id="close-result">ادامه</button></div></section>
+  <section class="modal-backdrop" id="info-modal" hidden><div class="modal-card result-card" role="dialog" aria-modal="true"><button class="close-button info-close" id="close-info">×</button><h2 id="info-title"></h2><p id="info-text"></p></div></section>
+  <script src="app.js"></script>
+</body>
+</html>

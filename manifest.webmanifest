@@ -1,0 +1,10 @@
+{
+  "name": "ATHLETICA: AWAKENING",
+  "short_name": "ATHLETICA",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0f11",
+  "theme_color": "#111214"
+}
