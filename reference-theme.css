@@ -1,55 +1,673 @@
 
-/* ATHLETICA AWAKENING — reference-inspired gothic fantasy theme */
-:root{--bg:#09090d;--panel:#111117;--panel2:#1a1920;--line:#66513a;--gold:#d5a64e;--gold2:#f4d18a;--muted:#aaa4a0;--text:#f4eee5}
-body{background:#07070a;background-image:radial-gradient(ellipse at 50% 0%,#24151b 0,transparent 42%),linear-gradient(180deg,#0b0b10,#07070a 65%)}
-.app-shell{background:linear-gradient(180deg,#111016,#09090d 55%);border-left:1px solid #6b5238;border-right:1px solid #6b5238}
-.topbar{background:#0d0c11;border-bottom:1px solid #80613d;box-shadow:0 5px 22px #0009}
-.brand-mark{border-color:#d6ad68;color:#f1ce8b;box-shadow:0 0 12px #d6ad6833}
-.brand-copy strong,.brand-copy span{font-family:Georgia,serif;letter-spacing:2px}
-.top-status{border-color:#57412f;color:#d2b77f;background:#18131a}
-.welcome-row h1,.page-heading h1,.section-heading h2,.subheading,.quest-card h3,.world-card h2,.character-details h2{font-family:Georgia,'Vazirmatn',serif}
-.hero-card,.stat-card,.quest-card,.training-banner,.exercise-card,.world-card,.inventory-character,.equipment-slot,.empty-state,.character-card,.history-panel{border-color:#6a5238;box-shadow:inset 0 0 0 1px #211a1b,0 8px 22px #0005}
-.hero-card,.stat-card,.quest-card,.exercise-card,.world-card,.character-card{border-radius:6px}
-.hero-art{background:linear-gradient(180deg,#1a111a 0%,#3b1a25 27%,#27202b 58%,#101016 100%)}
-.hero-art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 54% 26%,#d44b4d 0 7%,#a52b3a 13%,#68233366 25%,transparent 42%),linear-gradient(180deg,transparent 38%,#08080dbb 100%);z-index:-1}
-.moon{background:#d54b50;box-shadow:0 0 28px #d94d5a,0 0 75px #a52c4b99}
-.mountain.back{background:#26202b}.mountain.front{background:#101016}
-.hero-person b,.character-figure b{background:linear-gradient(90deg,#09090d,#39313a,#0b0b10)}
-.hero-caption,.art-label{color:#e9c987}
-.hero-info{background:#101016}
-.level-line{color:#f0ca7d}
-.xp-track,.quest-track{background:#302a2b;border:1px solid #4b3b32}
-.xp-track span,.quest-track span{background:linear-gradient(90deg,#9b632d,#f5c45e,#fff0b3);box-shadow:0 0 10px #e6ad4d77}
-.rank-chip,.quiet-tag,.pill{border-color:#80613e;color:#edce8f;background:#17131a}
-.stat-card{background:linear-gradient(145deg,#19161b,#0e0e13)}
-.stat-card>span,.quest-label,.quest-reward{color:#e8bc69}
-.quest-card{background:linear-gradient(120deg,#241a1c,#111117 70%)}
-.featured-region{border-color:#80613e;background:#171c1b}
-.featured-bg{background:linear-gradient(90deg,#0b0d0fdd,#0b0d0f22),radial-gradient(ellipse at 78% 25%,#8d7863,#394338 40%,#142019 85%)}
-.primary-action{background:linear-gradient(100deg,#6b4820,#2c2118 65%,#17141a);border:1px solid #d5a34d;box-shadow:0 0 14px #c88b3540,inset 0 1px #f6d48a55}
-.play{background:linear-gradient(135deg,#fff0b2,#c78c34);box-shadow:0 0 12px #eab75a88}
-.training-banner{background:linear-gradient(110deg,#26191d,#111117)}
-.banner-symbol{background:#30201e;color:#f0c77b;border:1px solid #72502d}
-.exercise-card{background:#111117}
-.exercise-visual{background:radial-gradient(circle at 50% 38%,#61515a,#201b25 72%);border-left:1px solid #4b3a32}
-.exercise-visual b,.exercise-meta{color:#e7c68b}
-.safety-panel{background:#1b1716;border-right-color:#d1a153}
-.map-frame{border-color:#8b6940;background:radial-gradient(ellipse at 24% 22%,#59604a,#1b2921 45%,#111016 85%)}
-.map-title{font-family:Georgia,serif;color:#f0d093}
-.map-node{background:#d4a44d;border-color:#ffe0a0;box-shadow:0 0 22px #e9b95599}
-.world-card{background:#111117}
-.world-art{background:linear-gradient(180deg,#59614b,#222a25)}
-.available-pill{background:#1e2b20;border-color:#788657;color:#d7e3b2}
-.inventory-character{background:linear-gradient(120deg,#251b20,#111117)}
-.equipment-slot{background:linear-gradient(145deg,#1c1a20,#101015);border-color:#59452f}
-.equipment-slot span{color:#d8b36c}
-.character-card,.character-details,.empty-state{background:#111117}
-.character-scene{background:radial-gradient(ellipse at 50% 50%,#65515a,#24202a 60%,#111016)}
-.character-moon{background:#c74b50;box-shadow:0 0 35px #d84c5b88}
-.bottom-nav{background:#0e0d13f5;border-top:1px solid #745638}
-.nav-item.active{color:#f3cf86}.nav-item.active span{filter:drop-shadow(0 0 8px #f0bf5c)}
-.modal-card{background:#131219;border-color:#8b6940}
-.exercise-row{background:#1b1920;border-color:#4c3a31}
-.duration-input{background:#0b0b10;border-color:#72553a}
-.result-card{background:radial-gradient(ellipse at 50% 25%,#302019,#121118 65%)}
-.result-emblem,.result-card>strong{color:#f1c76f;text-shadow:0 0 16px #e2a84e77}
+/* ==========================================
+   ATHLETICA: AWAKENING
+   DARK ANIME FANTASY — VISUAL REDESIGN
+   ========================================== */
+
+:root {
+  --bg: #08090e;
+  --panel: #11121a;
+  --panel2: #191923;
+  --gold: #d6a64f;
+  --gold-light: #ffe0a0;
+  --gold-dark: #75502b;
+  --text: #f5eee4;
+  --muted: #aaa4a1;
+  --red: #a52e3e;
+  --border: #66503a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #35151f 0%, transparent 42%),
+    radial-gradient(ellipse at 50% 100%, #17121c 0%, transparent 55%),
+    #07080c;
+  color: var(--text);
+}
+
+/* MAIN FRAME */
+
+.app-shell {
+  background:
+    linear-gradient(180deg, #12121a, #08090e 65%);
+  border-left: 1px solid #6f5238;
+  border-right: 1px solid #6f5238;
+  box-shadow: 0 0 55px #000;
+}
+
+/* HEADER */
+
+.topbar {
+  background: linear-gradient(180deg, #17141b, #0c0d13);
+  border-bottom: 1px solid var(--gold-dark);
+  box-shadow: 0 5px 25px #000b;
+}
+
+.brand-mark {
+  border: 1px solid var(--gold-light);
+  color: var(--gold-light);
+  box-shadow:
+    0 0 12px #d6a64f55,
+    inset 0 0 10px #d6a64f22;
+}
+
+.brand-copy strong {
+  color: #f5d69c;
+  font-family: Georgia, serif;
+  letter-spacing: 3px;
+}
+
+.brand-copy span {
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.top-status {
+  background: #17131a;
+  border-color: #765638;
+  color: #e4c78e;
+}
+
+/* TYPOGRAPHY */
+
+.welcome-row h1,
+.page-heading h1,
+.section-heading h2,
+.subheading,
+.quest-card h3,
+.world-card h2,
+.character-details h2 {
+  font-family: Georgia, "Vazirmatn", serif;
+  color: #f1dfbd;
+}
+
+/* ORNATE PANELS */
+
+.hero-card,
+.stat-card,
+.quest-card,
+.training-banner,
+.exercise-card,
+.world-card,
+.inventory-character,
+.equipment-slot,
+.empty-state,
+.character-card,
+.history-panel {
+  position: relative;
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 0 0 1px #211a1b,
+    inset 0 0 20px #0005,
+    0 9px 25px #0008;
+}
+
+.hero-card::before,
+.quest-card::before,
+.exercise-card::before,
+.world-card::before,
+.character-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #9a764633;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-card,
+.stat-card,
+.quest-card,
+.exercise-card,
+.world-card,
+.character-card {
+  border-radius: 7px;
+}
+
+/* CORNER DECORATIONS */
+
+.hero-card::after,
+.character-card::after {
+  content: "✧";
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  color: #e2b765;
+  font-size: 15px;
+  z-index: 2;
+  text-shadow: 0 0 10px #e7b65a;
+}
+
+/* HOME HERO */
+
+.hero-art {
+  height: 255px;
+  background:
+    radial-gradient(circle at 53% 24%, #b93643 0 7%, transparent 8%),
+    radial-gradient(circle at 53% 24%, #76202e 0 15%, transparent 27%),
+    linear-gradient(180deg, #21101a, #34202b 48%, #11121a);
+}
+
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, transparent 35%, #08090ee8 100%),
+    radial-gradient(ellipse at 50% 30%, transparent, #08090e99);
+  pointer-events: none;
+}
+
+.hero-art::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 75px;
+  background:
+    linear-gradient(180deg, transparent, #08090e);
+}
+
+.moon,
+.character-moon {
+  background: #d94d55;
+  box-shadow:
+    0 0 25px #ef5c64,
+    0 0 65px #c52d4a99,
+    0 0 110px #a3264266;
+}
+
+.mountain.back {
+  background: #302633;
+  filter: drop-shadow(0 -5px 12px #0008);
+}
+
+.mountain.front {
+  background: #101018;
+}
+
+.hero-person b,
+.character-figure b {
+  background: linear-gradient(
+    90deg,
+    #08090e,
+    #39313c,
+    #15121b,
+    #08090e
+  );
+}
+
+.hero-person i,
+.character-figure i {
+  background: #0a0a10;
+  box-shadow: 0 0 8px #000;
+}
+
+.hero-person em,
+.character-figure em {
+  background: linear-gradient(90deg, #08090e, #28232c, #08090e);
+}
+
+.hero-caption {
+  color: #f0cd8b;
+  text-shadow: 0 2px 6px #000;
+  letter-spacing: 3px;
+}
+
+.art-label {
+  color: #f5d99e;
+  text-shadow: 0 2px 7px #000;
+}
+
+/* HERO INFO */
+
+.hero-info {
+  background:
+    linear-gradient(135deg, #191720, #0d0e15);
+}
+
+.level-line {
+  color: var(--gold-light);
+}
+
+.xp-track,
+.quest-track {
+  background: #29242a;
+  border: 1px solid #55402e;
+}
+
+.xp-track span,
+.quest-track span {
+  background: linear-gradient(
+    90deg,
+    #88521e,
+    #e8ad43,
+    #ffe5a0
+  );
+  box-shadow: 0 0 12px #eab75a88;
+}
+
+/* STATS */
+
+.stat-card {
+  background: linear-gradient(145deg, #201a21, #101018);
+}
+
+.stat-card > span {
+  color: var(--gold-light);
+  text-shadow: 0 0 12px #dba94d66;
+}
+
+.stat-card strong {
+  color: #f5e4c9;
+}
+
+.stat-card small {
+  color: #aaa2a0;
+}
+
+/* QUEST */
+
+.quest-card {
+  background:
+    radial-gradient(ellipse at 100% 0%, #48232b, transparent 55%),
+    linear-gradient(120deg, #211820, #101018 75%);
+}
+
+.quest-label,
+.quest-reward {
+  color: #edc477;
+}
+
+.quest-card h3 {
+  color: #f2dfbd;
+}
+
+/* WORLD FEATURE */
+
+.featured-region {
+  border: 1px solid #80613d;
+  background: #171a1c;
+  box-shadow: inset 0 0 25px #0009;
+}
+
+.featured-bg {
+  background:
+    linear-gradient(90deg, #090d12dd, #10101822),
+    radial-gradient(ellipse at 75% 30%, #a28a69, #354034 45%, #111a19);
+}
+
+.featured-copy b {
+  color: #f4dfb7;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* GOLD BUTTONS */
+
+.primary-action {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(110deg, #513318, #211a19 50%, #513318);
+  border: 1px solid #e1b45e;
+  border-radius: 8px;
+  color: #ffe8b5;
+  box-shadow:
+    0 0 13px #d89c3d55,
+    inset 0 1px 0 #ffe2a366,
+    inset 0 -3px 8px #0008;
+}
+
+.primary-action::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #d5a24b55;
+  pointer-events: none;
+}
+
+.primary-action:active {
+  filter: brightness(1.2);
+}
+
+.play {
+  background: linear-gradient(135deg, #fff1bd, #c58a31);
+  color: #21150b;
+  box-shadow: 0 0 15px #e9b64d99;
+}
+
+/* TRAINING */
+
+.training-banner {
+  background:
+    radial-gradient(ellipse at 100% 50%, #4b2229, transparent 60%),
+    linear-gradient(110deg, #251820, #11121a);
+}
+
+.banner-symbol {
+  background: #302027;
+  border: 1px solid #a47740;
+  color: #f1cd83;
+}
+
+.exercise-card {
+  background: linear-gradient(145deg, #1a1921, #0e0f16);
+}
+
+.exercise-visual {
+  background:
+    radial-gradient(circle at 50% 35%, #67535b, #29232d 65%, #101018);
+  border-left: 1px solid #594333;
+}
+
+.exercise-visual b {
+  color: #f0d39a;
+  text-shadow: 0 4px 12px #000;
+}
+
+.exercise-content h3 {
+  color: #f2dfbd;
+}
+
+.exercise-content p {
+  color: #bbb3ae;
+}
+
+.exercise-meta {
+  color: #edc477;
+}
+
+.difficulty {
+  border-color: #8a633c;
+  color: #e9c88d;
+}
+
+/* SAFETY PANEL */
+
+.safety-panel {
+  background: linear-gradient(110deg, #251c1b, #17151a);
+  border-right: 2px solid #d1a153;
+}
+
+.safety-panel b {
+  color: #f2cd84;
+}
+
+/* WORLD MAP */
+
+.map-frame {
+  border: 1px solid #a17b48;
+  background:
+    radial-gradient(ellipse at 25% 25%, #69704e, transparent 45%),
+    radial-gradient(ellipse at 75% 75%, #4b3935, transparent 45%),
+    linear-gradient(145deg, #26352b, #11171a);
+  box-shadow:
+    inset 0 0 35px #0009,
+    0 8px 22px #0008;
+}
+
+.map-frame::before,
+.map-frame::after {
+  border-color: #d5b87533;
+}
+
+.map-stars {
+  opacity: .4;
+}
+
+.map-path {
+  border-color: #f3c76e;
+  filter: drop-shadow(0 0 5px #f4c66b);
+}
+
+.map-node {
+  background: radial-gradient(circle, #ffe8a3, #bd812c);
+  border: 2px solid #fff0b5;
+  box-shadow:
+    0 0 12px #ffd36b,
+    0 0 30px #d99a3f99;
+}
+
+.map-node.locked {
+  background: #292a30;
+  border-color: #66636a;
+  box-shadow: none;
+}
+
+.map-title {
+  color: #ffe0a0;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* WORLD CARDS */
+
+.world-card {
+  background: linear-gradient(145deg, #1a1920, #0e0f15);
+}
+
+.world-art {
+  background:
+    radial-gradient(ellipse at 50% 20%, #7a7658, transparent 55%),
+    linear-gradient(180deg, #4a5144, #1a211e);
+}
+
+.world-card h2 {
+  color: #f1d8a6;
+}
+
+.world-card h3 {
+  color: #e1bd79;
+}
+
+.world-card p {
+  color: #b7b0aa;
+}
+
+.available-pill {
+  background: #202b21;
+  border-color: #82915a;
+  color: #dce5b5;
+}
+
+/* INVENTORY */
+
+.inventory-character {
+  background:
+    radial-gradient(ellipse at 90% 20%, #542a32, transparent 55%),
+    linear-gradient(120deg, #251923, #101018);
+}
+
+.equipment-slot {
+  background: linear-gradient(145deg, #211d25, #101018);
+  border: 1px solid #72583b;
+}
+
+.equipment-slot span {
+  color: #e8c47e;
+  text-shadow: 0 0 12px #d6a64f55;
+}
+
+.equipment-slot small {
+  color: #aaa19c;
+}
+
+/* CHARACTER */
+
+.character-card {
+  background: linear-gradient(145deg, #1b1921, #0d0e15);
+}
+
+.character-scene {
+  background:
+    radial-gradient(ellipse at 50% 30%, #59404b, transparent 55%),
+    linear-gradient(180deg, #25202a, #11121a);
+}
+
+.character-figure {
+  filter: drop-shadow(0 5px 13px #000);
+}
+
+.character-details {
+  background: linear-gradient(145deg, #191820, #101018);
+}
+
+.character-details h2 {
+  color: #f2d8a8;
+}
+
+.profile-stats div {
+  background: #191820;
+  border-color: #574331;
+}
+
+.profile-stats b {
+  color: #f0d39a;
+}
+
+/* HISTORY */
+
+.history-panel {
+  background: linear-gradient(145deg, #1b1920, #101018);
+}
+
+.history-item {
+  border-color: #383039;
+}
+
+.history-item b {
+  color: #eac477;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+  background: #0d0d14f5;
+  border-top: 1px solid #84623e;
+  box-shadow: 0 -7px 25px #000b;
+  backdrop-filter: blur(14px);
+}
+
+.nav-item {
+  color: #88818a;
+}
+
+.nav-item.active {
+  color: #f4d18e;
+}
+
+.nav-item.active span {
+  filter:
+    drop-shadow(0 0 5px #f0bf5c)
+    drop-shadow(0 0 10px #c78d39);
+}
+
+/* MODALS */
+
+.modal-backdrop {
+  background: #05050beF;
+  backdrop-filter: blur(5px);
+}
+
+.modal-card {
+  background:
+    radial-gradient(ellipse at 50% 0%, #34202a, transparent 60%),
+    #11121a;
+  border: 1px solid #977144;
+  box-shadow: 0 18px 70px #000d;
+}
+
+.modal-heading h2,
+.result-card h2 {
+  color: #f2d49b;
+}
+
+.close-button {
+  background: #211a20;
+  border-color: #80603d;
+  color: #f3d9a6;
+}
+
+.exercise-row {
+  background: #1b1921;
+  border-color: #51402f;
+}
+
+.exercise-row input {
+  accent-color: #d5a64f;
+}
+
+.duration-input {
+  background: #0b0b12;
+  border-color: #80613e;
+  color: #f5e6ca;
+}
+
+.warmup-note {
+  background: #211b1d;
+  border-color: #705336;
+}
+
+.warmup-note b {
+  color: #f0cd86;
+}
+
+.safety-note {
+  color: #e4c99c;
+  border-color: #b17c42;
+}
+
+/* WORKOUT RESULT */
+
+.result-card {
+  background:
+    radial-gradient(ellipse at 50% 20%, #543020, transparent 55%),
+    #101018;
+  border: 1px solid #a17a43;
+}
+
+.result-emblem,
+.result-card > strong {
+  color: #ffda85;
+  text-shadow:
+    0 0 12px #e7ad4f,
+    0 0 25px #d68c3888;
+}
+
+/* RESPONSIVE DETAILS */
+
+@media (max-width: 380px) {
+  main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .hero-art {
+    height: 225px;
+  }
+
+  .welcome-row h1,
+  .page-heading h1 {
+    font-size: 19px;
+  }
+
+  .exercise-visual {
+    width: 88px;
+  }
+
+  .nav-item {
+    min-width: 48px;
+  }
+}
+
+@media (min-width: 520px) {
+  .app-shell {
+    border-color: #80613e;
+    box-shadow: 0 0 50px #000;
+  }
+}
