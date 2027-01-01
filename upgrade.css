@@ -722,3 +722,40 @@ main{padding:19px 15px}
     stroke .25s ease,
     transform .25s ease;
 }
+/* REAL HAIR SHAPES */
+
+.hair-option {
+  display: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.hair-1 .hair-option-1,
+.hair-2 .hair-option-2,
+.hair-3 .hair-option-3,
+.hair-4 .hair-option-4,
+.hair-5 .hair-option-5,
+.hair-6 .hair-option-6,
+.hair-7 .hair-option-7,
+.hair-8 .hair-option-8,
+.hair-9 .hair-option-9,
+.hair-10 .hair-option-10 {
+  display: block;
+}
+
+.hc-1 .hair-option { fill:#17151a; stroke:#09090d; }
+.hc-2 .hair-option { fill:#4a3025; stroke:#251812; }
+.hc-3 .hair-option { fill:#80502f; stroke:#432719; }
+.hc-4 .hair-option { fill:#d6b36b; stroke:#80602d; }
+.hc-5 .hair-option { fill:#eee8dc; stroke:#aaa39a; }
+.hc-6 .hair-option { fill:#9d3038; stroke:#55151d; }
+.hc-7 .hair-option { fill:#315f9a; stroke:#172e55; }
+.hc-8 .hair-option { fill:#39744b; stroke:#193d29; }
+.hc-9 .hair-option { fill:#76509b; stroke:#38234e; }
+.hc-10 .hair-option { fill:#77777c; stroke:#414148; }
+.hc-11 .hair-option { fill:#bd7045; stroke:#713a24; }
+.hc-12 .hair-option { fill:#682638; stroke:#35121e; }
+
+.hair-option {
+  transition: fill .25s ease;
+}
