@@ -9,15 +9,9 @@
 const KEY = "athletica-awakening-v3";
 const $ = id => document.getElementById(id);
 
-const fa = n =>
-  new Intl.NumberFormat("fa-IR").format(n);
+const fa = n => new Intl.NumberFormat("fa-IR").format(n);
 
-const today = () =>
-  new Date().toLocaleDateString("en-CA");
-
-/* =====================================
-   DEFAULT DATA
-===================================== */
+const today = () => new Date().toLocaleDateString("en-CA");
 
 const fresh = {
   level: 1,
@@ -27,7 +21,6 @@ const fresh = {
   streak: 0,
   lastDate: null,
   questDate: null,
-
   history: [],
 
   trainingProfile: {
@@ -52,7 +45,7 @@ const fresh = {
 };
 
 /* =====================================
-   LOAD / SAVE
+   STORAGE
 ===================================== */
 
 function loadState() {
@@ -82,12 +75,10 @@ function loadState() {
         ...(old.equipped || {})
       },
 
-      history: Array.isArray(old.history)
-        ? old.history
-        : []
+      history: Array.isArray(old.history) ? old.history : []
     };
-
   } catch (error) {
+    console.error("Load error:", error);
     return JSON.parse(JSON.stringify(fresh));
   }
 }
@@ -96,15 +87,12 @@ let state = loadState();
 
 function save() {
   try {
-    localStorage.setItem(
-      KEY,
-      JSON.stringify(state)
-    );
-
+    localStorage.setItem(KEY, JSON.stringify(state));
     render();
-
+    return true;
   } catch (error) {
     console.error("Save error:", error);
+    return false;
   }
 }
 
@@ -114,18 +102,13 @@ function save() {
 
 function setText(id, value) {
   const el = $(id);
-
-  if (el) {
-    el.textContent = value;
-  }
+  if (el) el.textContent = value;
 }
 
 function setWidth(id, value) {
   const el = $(id);
-
   if (el) {
-    el.style.width =
-      Math.max(0, Math.min(100, value)) + "%";
+    el.style.width = Math.max(0, Math.min(100, value)) + "%";
   }
 }
 
@@ -147,59 +130,37 @@ function addXP(amount) {
 ===================================== */
 
 function go(tab) {
-
-  document.querySelectorAll(".screen")
-    .forEach(screen => {
-      screen.classList.toggle(
-        "active",
-        screen.id === "screen-" + tab
-      );
-    });
-
-  document.querySelectorAll(".nav-item")
-    .forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.tab === tab
-      );
-    });
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.toggle("active", screen.id === "screen-" + tab);
   });
+
+  document.querySelectorAll(".nav-item").forEach(button => {
+    button.classList.toggle("active", button.dataset.tab === tab);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-document.querySelectorAll("[data-tab]")
-  .forEach(button => {
-    button.addEventListener("click", () => {
-      go(button.dataset.tab);
-    });
-  });
+document.querySelectorAll("[data-tab]").forEach(button => {
+  button.addEventListener("click", () => go(button.dataset.tab));
+});
 
-document.querySelectorAll("[data-go]")
-  .forEach(button => {
-    button.addEventListener("click", () => {
-      go(button.dataset.go);
-    });
-  });
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => go(button.dataset.go));
+});
 
 /* =====================================
    TRAINING PROFILE
 ===================================== */
 
 function renderTrainingProfile() {
-
   const experience = $("training-experience");
   const equipment = $("training-equipment");
 
   if (!experience || !equipment) return;
 
-  experience.value =
-    state.trainingProfile.experience;
-
-  equipment.value =
-    state.trainingProfile.equipment;
+  experience.value = state.trainingProfile.experience;
+  equipment.value = state.trainingProfile.equipment;
 
   const experienceNames = {
     beginner: "تازه‌کار",
@@ -210,64 +171,61 @@ function renderTrainingProfile() {
   const equipmentNames = {
     none: "بدون تجهیزات",
     band: "کش ورزشی",
-    bodyweight: "وزن بدن"
+    bodyweight: "تمرین با وزن بدن"
   };
 
   setText(
     "training-profile-summary",
-    "سابقه: " +
-    experienceNames[state.trainingProfile.experience] +
-    " | تجهیزات: " +
-    equipmentNames[state.trainingProfile.equipment]
+    "سابقه: " + (experienceNames[state.trainingProfile.experience] || "نامشخص") +
+    " | تجهیزات: " + (equipmentNames[state.trainingProfile.equipment] || "نامشخص")
   );
 
   const guidance = {
-    beginner:
-      "با حرکات پایه و آرام شروع کن و بین حرکت‌ها استراحت داشته باش.",
-
-    returning:
-      "به‌تدریج به فعالیت برگرد و به میزان راحتی بدنت توجه کن.",
-
-    regular:
-      "تنوع حرکات و استراحت کافی را در برنامه حفظ کن."
+    beginner: "با حرکات پایه و آرام شروع کن و بین حرکت‌ها استراحت داشته باش.",
+    returning: "به‌تدریج به فعالیت برگرد و به میزان راحتی بدنت توجه کن.",
+    regular: "تنوع حرکات و استراحت کافی را در برنامه حفظ کن."
   };
 
   setText(
     "training-guidance",
-    guidance[state.trainingProfile.experience]
+    guidance[state.trainingProfile.experience] || ""
   );
 }
 
-const trainingSaveButton = $("save-training-profile");
+/* اتصال مقاوم دکمه ذخیره مشخصات تمرینی */
+document.addEventListener("click", event => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
 
-if (trainingSaveButton) {
+  const button = target.closest("#save-training-profile");
+  if (!button) return;
 
-  trainingSaveButton.addEventListener("click", () => {
+  const experience = $("training-experience");
+  const equipment = $("training-equipment");
 
-    state.trainingProfile = {
-      experience: $("training-experience").value,
-      equipment: $("training-equipment").value
-    };
+  if (!experience || !equipment) {
+    setText("training-profile-summary", "خطا: گزینه‌های تمرینی پیدا نشدند.");
+    return;
+  }
 
-    save();
+  state.trainingProfile = {
+    experience: experience.value,
+    equipment: equipment.value
+  };
 
-    setText(
-      "training-profile-summary",
-      "مشخصات تمرینی با موفقیت ذخیره شد."
-    );
-
-  });
-
-}
+  if (save()) {
+    setText("training-profile-summary", "مشخصات تمرینی با موفقیت ذخیره شد.");
+  } else {
+    setText("training-profile-summary", "ذخیره انجام نشد. فضای ذخیره‌سازی را بررسی کن.");
+  }
+});
 
 /* =====================================
    CHARACTER
 ===================================== */
 
 function renderAvatar() {
-
   const avatar = $("avatar-preview");
-
   if (!avatar) return;
 
   avatar.className =
@@ -277,10 +235,7 @@ function renderAvatar() {
     " hc-" + state.character.hairColor +
     " outfit-" + state.character.outfit;
 
-  setText(
-    "preview-name",
-    state.character.name
-  );
+  setText("preview-name", state.character.name);
 
   const fields = [
     ["character-name", "name"],
@@ -291,37 +246,24 @@ function renderAvatar() {
   ];
 
   fields.forEach(([id, key]) => {
-
     const el = $(id);
-
-    if (el) {
-      el.value = state.character[key];
-    }
-
+    if (el) el.value = state.character[key];
   });
 }
 
-const characterFields = [
+[
   "character-name",
   "skin-choice",
   "hair-choice",
   "hair-color",
   "outfit-choice"
-];
-
-characterFields.forEach(id => {
-
+].forEach(id => {
   const el = $(id);
-
   if (!el) return;
 
   el.addEventListener("input", () => {
-
     const character = {
-      name:
-        $("character-name").value.trim() ||
-        "مسافر بیداری",
-
+      name: $("character-name").value.trim() || "مسافر بیداری",
       skin: $("skin-choice").value,
       hair: $("hair-choice").value,
       hairColor: $("hair-color").value,
@@ -332,45 +274,32 @@ characterFields.forEach(id => {
 
     if (avatar) {
       avatar.className =
-        "avatar-preview" +
-        " tone-" + character.skin +
+        "avatar-preview tone-" + character.skin +
         " hair-" + character.hair +
         " hc-" + character.hairColor +
         " outfit-" + character.outfit;
     }
 
     setText("preview-name", character.name);
-
   });
-
 });
 
 const saveCharacterButton = $("save-character");
 
 if (saveCharacterButton) {
-
   saveCharacterButton.addEventListener("click", () => {
-
     state.character = {
-      name:
-        $("character-name").value.trim().slice(0, 18) ||
-        "مسافر بیداری",
-
+      name: $("character-name").value.trim().slice(0, 18) || "مسافر بیداری",
       skin: $("skin-choice").value,
       hair: $("hair-choice").value,
       hairColor: $("hair-color").value,
       outfit: $("outfit-choice").value
     };
 
-    save();
-
-    setText(
-      "character-message",
-      "ظاهر شخصیت ذخیره شد."
-    );
-
+    if (save()) {
+      setText("character-message", "ظاهر شخصیت ذخیره شد.");
+    }
   });
-
 }
 
 /* =====================================
@@ -378,7 +307,6 @@ if (saveCharacterButton) {
 ===================================== */
 
 function renderEquipment() {
-
   const slots = [
     ["head", "سر", "♙"],
     ["body", "زره", "♧"],
@@ -387,18 +315,15 @@ function renderEquipment() {
   ];
 
   const box = $("gear-slots");
-
-  if (!box) return;
-
-  box.innerHTML = slots.map(
-    ([key, label, icon]) => `
+  if (box) {
+    box.innerHTML = slots.map(([key, label, icon]) => `
       <div class="gear-slot">
         <span>${icon}</span>
         <b>${label}</b>
         <small>${state.equipped[key] || "خالی"}</small>
       </div>
-    `
-  ).join("");
+    `).join("");
+  }
 
   const items = [
     ["شنل مسافر", "body", "لباس", 1],
@@ -409,72 +334,42 @@ function renderEquipment() {
   ];
 
   const list = $("equipment-list");
-
   if (!list) return;
 
-  list.innerHTML = items.map(
-    ([name, slot, type, requiredLevel]) => {
+  list.innerHTML = items.map(([name, slot, type, requiredLevel]) => {
+    const unlocked = state.level >= requiredLevel;
+    const active = state.equipped[slot] === name;
 
-      const unlocked =
-        state.level >= requiredLevel;
+    const icon =
+      slot === "head" ? "♙" :
+      slot === "body" ? "♧" :
+      slot === "hand" ? "⚔" : "◇";
 
-      const active =
-        state.equipped[slot] === name;
+    return `
+      <article class="equipment-card ${unlocked ? "" : "locked"}">
+        <div class="equipment-icon">${icon}</div>
+        <div class="equipment-copy">
+          <b>${name}</b>
+          <small>${unlocked ? type : "قفل تا سطح " + requiredLevel}</small>
+        </div>
+        <button data-equip="${name}" data-slot="${slot}" ${unlocked ? "" : "disabled"}>
+          ${active ? "مجهز" : "انتخاب"}
+        </button>
+      </article>
+    `;
+  }).join("");
 
-      const icon =
-        slot === "head" ? "♙" :
-        slot === "body" ? "♧" :
-        slot === "hand" ? "⚔" : "◇";
+  list.querySelectorAll("[data-equip]").forEach(button => {
+    button.addEventListener("click", () => {
+      const slot = button.dataset.slot;
+      const name = button.dataset.equip;
 
-      return `
-        <article class="equipment-card ${unlocked ? "" : "locked"}">
+      state.equipped[slot] =
+        state.equipped[slot] === name ? "" : name;
 
-          <div class="equipment-icon">${icon}</div>
-
-          <div class="equipment-copy">
-            <b>${name}</b>
-            <small>
-              ${
-                unlocked
-                  ? type
-                  : "قفل تا سطح " + requiredLevel
-              }
-            </small>
-          </div>
-
-          <button
-            data-equip="${name}"
-            data-slot="${slot}"
-            ${unlocked ? "" : "disabled"}
-          >
-            ${active ? "مجهز" : "انتخاب"}
-          </button>
-
-        </article>
-      `;
-
-    }
-  ).join("");
-
-  list.querySelectorAll("[data-equip]")
-    .forEach(button => {
-
-      button.addEventListener("click", () => {
-
-        const slot = button.dataset.slot;
-        const name = button.dataset.equip;
-
-        state.equipped[slot] =
-          state.equipped[slot] === name
-            ? ""
-            : name;
-
-        save();
-
-      });
-
+      save();
     });
-
+  });
 }
 
 /* =====================================
@@ -482,65 +377,41 @@ function renderEquipment() {
 ===================================== */
 
 const regions = {
-
   woods: {
     title: "جنگل خاموش · منطقه آغازین",
-    body:
-      "این منطقه در دسترس است. تمرین‌های پایه را انجام بده و تجربه جمع کن.",
+    body: "این منطقه در دسترس است. تمرین‌های پایه را انجام بده و تجربه جمع کن.",
     level: 1
   },
-
   citadel: {
     title: "ارگ متروک · منطقه دوم",
-    body:
-      "برای باز شدن این منطقه باید به سطح ۳ برسی.",
+    body: "برای باز شدن این منطقه باید به سطح ۳ برسی.",
     level: 3
   },
-
   shrine: {
     title: "زیارتگاه سپیده‌دم · منطقه سوم",
-    body:
-      "این منطقه پس از رسیدن به سطح ۵ در دسترس قرار می‌گیرد.",
+    body: "این منطقه پس از رسیدن به سطح ۵ در دسترس قرار می‌گیرد.",
     level: 5
   }
-
 };
 
-document.querySelectorAll("[data-region]")
-  .forEach(button => {
+document.querySelectorAll("[data-region]").forEach(button => {
+  button.addEventListener("click", () => {
+    const region = regions[button.dataset.region];
+    if (!region) return;
 
-    button.addEventListener("click", () => {
+    const unlocked = state.level >= region.level;
+    const detail = $("region-detail");
+    if (!detail) return;
 
-      const region = regions[button.dataset.region];
-
-      if (!region) return;
-
-      const unlocked =
-        state.level >= region.level;
-
-      const detail = $("region-detail");
-
-      if (!detail) return;
-
-      detail.innerHTML = `
-        <b>${region.title}</b>
-
-        <p>
-          ${
-            unlocked
-              ? "این منطقه اکنون در دسترس تو قرار دارد."
-              : region.body
-          }
-        </p>
-
-        <span class="tag ${unlocked ? "open-tag" : ""}">
-          ${unlocked ? "در دسترس" : "قفل‌شده"}
-        </span>
-      `;
-
-    });
-
+    detail.innerHTML = `
+      <b>${region.title}</b>
+      <p>${unlocked ? "این منطقه اکنون در دسترس تو قرار دارد." : region.body}</p>
+      <span class="tag ${unlocked ? "open-tag" : ""}">
+        ${unlocked ? "در دسترس" : "قفل‌شده"}
+      </span>
+    `;
   });
+});
 
 /* =====================================
    TRAINING SESSION
@@ -549,172 +420,105 @@ document.querySelectorAll("[data-region]")
 const modal = $("session-modal");
 
 function openSession() {
-
   if (!modal) return;
-
   modal.hidden = false;
-
   document.body.classList.add("modal-open");
 }
 
 function closeSession() {
-
   if (!modal) return;
-
   modal.hidden = true;
-
   document.body.classList.remove("modal-open");
 }
 
 const openButton = $("open-session");
 const closeButton = $("close-session");
 
-if (openButton) {
-  openButton.addEventListener("click", openSession);
-}
-
-if (closeButton) {
-  closeButton.addEventListener("click", closeSession);
-}
+if (openButton) openButton.addEventListener("click", openSession);
+if (closeButton) closeButton.addEventListener("click", closeSession);
 
 if (modal) {
-
   modal.addEventListener("click", event => {
-
-    if (event.target === modal) {
-      closeSession();
-    }
-
+    if (event.target === modal) closeSession();
   });
-
 }
 
 const saveSessionButton = $("save-session");
 
 if (saveSessionButton) {
-
   saveSessionButton.addEventListener("click", () => {
-
     const selected = [
-      ...document.querySelectorAll(
-        ".exercise-check:checked"
-      )
+      ...document.querySelectorAll(".exercise-check:checked")
     ];
 
     const duration = $("duration");
-
-    const minutes = Number(
-      duration ? duration.value : 0
-    );
+    const minutes = Number(duration ? duration.value : 0);
 
     if (!selected.length) {
-
-      setText(
-        "form-message",
-        "حداقل یک فعالیت انجام‌شده را انتخاب کن."
-      );
-
+      setText("form-message", "حداقل یک فعالیت انجام‌شده را انتخاب کن.");
       return;
     }
 
-    if (
-      !Number.isFinite(minutes) ||
-      minutes < 1 ||
-      minutes > 240
-    ) {
-
-      setText(
-        "form-message",
-        "مدت فعالیت باید بین ۱ تا ۲۴۰ دقیقه باشد."
-      );
-
+    if (!Number.isFinite(minutes) || minutes < 1 || minutes > 240) {
+      setText("form-message", "مدت فعالیت باید بین ۱ تا ۲۴۰ دقیقه باشد.");
       return;
     }
 
     const date = today();
-
     let earned = 50;
 
     state.sessions++;
     state.minutes += minutes;
 
     if (state.lastDate !== date) {
-
       const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
 
-      yesterday.setDate(
-        yesterday.getDate() - 1
-      );
-
-      const yesterdayString =
-        yesterday.toLocaleDateString("en-CA");
+      const yesterdayString = yesterday.toLocaleDateString("en-CA");
 
       state.streak =
-        state.lastDate === yesterdayString
-          ? state.streak + 1
-          : 1;
+        state.lastDate === yesterdayString ? state.streak + 1 : 1;
 
       state.lastDate = date;
-
     }
 
     if (state.questDate !== date) {
-
       earned += 30;
-
       state.questDate = date;
-
     }
 
     addXP(earned);
 
     state.history.unshift({
-
       date,
       minutes,
-
-      activities: selected.map(
-        item => item.value
-      ),
-
+      activities: selected.map(item => item.value),
       xp: earned
-
     });
 
-    state.history =
-      state.history.slice(0, 30);
+    state.history = state.history.slice(0, 30);
 
-    save();
+    if (!save()) {
+      setText("form-message", "ذخیره جلسه ناموفق بود.");
+      return;
+    }
 
     closeSession();
 
-    document.querySelectorAll(".exercise-check")
-      .forEach(item => {
-        item.checked = false;
-      });
+    document.querySelectorAll(".exercise-check").forEach(item => {
+      item.checked = false;
+    });
 
-    setText(
-      "result-xp",
-      "+" + fa(earned) + " XP"
-    );
-
+    setText("result-xp", "+" + fa(earned) + " XP");
     setText(
       "result-detail",
-      "تمرین ثبت شد · " +
-      fa(minutes) +
-      " دقیقه · " +
-      fa(selected.length) +
-      " فعالیت"
+      "تمرین ثبت شد · " + fa(minutes) +
+      " دقیقه · " + fa(selected.length) + " فعالیت"
     );
 
     const result = $("result-modal");
-
-    if (result) {
-      result.hidden = false;
-    }
-
+    if (result) result.hidden = false;
   });
-
 }
 
 /* =====================================
@@ -725,23 +529,15 @@ const closeResult = $("close-result");
 const resultModal = $("result-modal");
 
 if (closeResult && resultModal) {
-
   closeResult.addEventListener("click", () => {
     resultModal.hidden = true;
   });
-
 }
 
 if (resultModal) {
-
   resultModal.addEventListener("click", event => {
-
-    if (event.target === resultModal) {
-      resultModal.hidden = true;
-    }
-
+    if (event.target === resultModal) resultModal.hidden = true;
   });
-
 }
 
 /* =====================================
@@ -749,142 +545,82 @@ if (resultModal) {
 ===================================== */
 
 function render() {
-
   const percentage = Math.min(
     100,
     state.xp / needed(state.level) * 100
   );
 
-  setText(
-    "level",
-    String(state.level).padStart(2, "0")
-  );
+  setText("level", String(state.level).padStart(2, "0"));
 
   setText(
     "xp-label",
-    fa(state.xp) +
-    " / " +
-    fa(needed(state.level)) +
-    " XP"
+    fa(state.xp) + " / " + fa(needed(state.level)) + " XP"
   );
 
   setWidth("xp-bar", percentage);
 
-  ["sessions", "minutes", "streak"]
-    .forEach(key => {
-      setText(key, fa(state[key]));
-    });
+  ["sessions", "minutes", "streak"].forEach(key => {
+    setText(key, fa(state[key]));
+  });
 
-  const questDone =
-    state.questDate === today();
+  const questDone = state.questDate === today();
 
-  setText(
-    "quest-progress",
-    questDone ? "۱۰۰٪" : "۰٪"
-  );
+  setText("quest-progress", questDone ? "۱۰۰٪" : "۰٪");
+  setWidth("quest-bar", questDone ? 100 : 0);
+  setText("quest-reward", questDone ? "تکمیل شد" : "+۳۰ XP");
 
-  setWidth(
-    "quest-bar",
-    questDone ? 100 : 0
-  );
-
-  setText(
-    "quest-reward",
-    questDone ? "تکمیل شد" : "+۳۰ XP"
-  );
-
-  setText(
-    "character-level",
-    String(state.level).padStart(2, "0")
-  );
+  setText("character-level", String(state.level).padStart(2, "0"));
 
   setText(
     "character-xp",
-    fa(state.xp) +
-    " / " +
-    fa(needed(state.level)) +
-    " XP"
+    fa(state.xp) + " / " + fa(needed(state.level)) + " XP"
   );
 
-  setWidth(
-    "character-xp-bar",
-    percentage
-  );
+  setWidth("character-xp-bar", percentage);
 
   setText("profile-sessions", fa(state.sessions));
   setText("profile-minutes", fa(state.minutes));
   setText("profile-streak", fa(state.streak));
 
-  setText(
-    "home-player-name",
-    state.character.name
-  );
-
-  setText(
-    "inventory-player-name",
-    state.character.name
-  );
+  setText("home-player-name", state.character.name);
+  setText("inventory-player-name", state.character.name);
 
   const history = $("history-list");
 
   if (history) {
-
     if (!state.history.length) {
-
       history.innerHTML =
         '<p class="muted">هنوز فعالیتی ثبت نشده است.</p>';
-
     } else {
-
-      history.innerHTML =
-        state.history.slice(0, 5).map(item => `
-          <div class="history-item">
-
-            <span>
-              ${(item.activities || []).join("، ")}
-
-              <small>
-                ${item.date || ""} ·
-                ${fa(item.minutes || 0)} دقیقه
-              </small>
-            </span>
-
-            <b>
-              +${fa(item.xp || 0)} XP
-            </b>
-
-          </div>
-        `).join("");
-
+      history.innerHTML = state.history.slice(0, 5).map(item => `
+        <div class="history-item">
+          <span>
+            ${(item.activities || []).join("، ")}
+            <small>
+              ${item.date || ""} · ${fa(item.minutes || 0)} دقیقه
+            </small>
+          </span>
+          <b>+${fa(item.xp || 0)} XP</b>
+        </div>
+      `).join("");
     }
-
   }
 
   renderAvatar();
   renderEquipment();
   renderTrainingProfile();
-
 }
 
 /* =====================================
-   START APPLICATION
+   START
 ===================================== */
 
 render();
 
-if (
-  "serviceWorker" in navigator &&
-  location.protocol.startsWith("http")
-) {
-
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => {
-
-    navigator.serviceWorker
-      .register("./sw.js")
-      .catch(error => {
-        console.warn("Service worker:", error);
-      });
-
+    navigator.serviceWorker.register("./sw.js").catch(error => {
+      console.warn("Service worker:", error);
+    });
   });
-
 }
