@@ -759,3 +759,60 @@ main{padding:19px 15px}
 .hair-option {
   transition: fill .25s ease;
 }
+/* =================================
+   ATHLETICA - ANIME FACE V1
+================================= */
+
+.avatar-art .anime-face {
+  transform-origin: 130px 110px;
+}
+
+.avatar-art .face-shape {
+  stroke-linejoin: round;
+}
+
+.avatar-art .anime-face .skin {
+  fill: #c58d68;
+}
+
+.avatar-preview.tone-1 .anime-face .skin { fill: #c58d68; }
+.avatar-preview.tone-2 .anime-face .skin { fill: #edc29c; }
+.avatar-preview.tone-3 .anime-face .skin { fill: #a96c4e; }
+.avatar-preview.tone-4 .anime-face .skin { fill: #75462f; }
+.avatar-preview.tone-5 .anime-face .skin { fill: #8b573c; }
+.avatar-preview.tone-6 .anime-face .skin { fill: #623c2e; }
+.avatar-preview.tone-7 .anime-face .skin { fill: #492b24; }
+.avatar-preview.tone-8 .anime-face .skin { fill: #321e1b; }
+
+.avatar-art .anime-face path,
+.avatar-art .anime-face ellipse,
+.avatar-art .anime-face circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.avatar-art .hair-option {
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.avatar-art .hair-options {
+  filter: drop-shadow(0 2px 2px #08060a);
+}
+
+.avatar-art .anime-face {
+  filter: drop-shadow(0 1px 1px #1b1010);
+}
+
+/* Face proportions */
+.avatar-art .anime-face {
+  transition: transform .25s ease;
+}
+
+.gender-feminine .anime-face {
+  transform: scaleX(.96);
+}
+
+.gender-neutral .anime-face {
+  transform: scaleX(.98);
+}
