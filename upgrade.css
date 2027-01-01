@@ -696,3 +696,137 @@ main {
     font-size: 10px;
   }
 }
+/* CHARACTER AVATAR VISUAL FIX */
+
+.character-builder {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #a27a4d;
+  background: #171219;
+}
+
+.avatar-stage {
+  height: 330px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #75404b 0%, #35202d 42%, #100d14 85%);
+}
+
+.avatar-preview {
+  position: relative;
+  width: 180px;
+  height: 250px;
+  transform: scale(1);
+  isolation: isolate;
+}
+
+.avatar-preview span {
+  position: absolute;
+  display: block;
+}
+
+.avatar-face {
+  z-index: 4;
+  width: 65px;
+  height: 83px;
+  top: 39px;
+  left: 57px;
+  border-radius: 42% 42% 48% 48%;
+  background: #d6a47e;
+  box-shadow: inset -8px -5px 12px #754c40;
+}
+
+.avatar-face i,
+.avatar-face b {
+  position: absolute;
+  top: 38px;
+  width: 6px;
+  height: 3px;
+  background: #261b1c;
+  border-radius: 50%;
+}
+
+.avatar-face i { left: 15px; }
+.avatar-face b { right: 15px; }
+
+.avatar-hair {
+  z-index: 5;
+  top: 28px;
+  left: 52px;
+  width: 75px;
+  height: 42px;
+  border-radius: 55% 55% 20% 20%;
+  background: #171316;
+  box-shadow: 0 8px 0 #171316;
+}
+
+.avatar-body {
+  z-index: 3;
+  top: 118px;
+  left: 42px;
+  width: 96px;
+  height: 110px;
+  background: linear-gradient(90deg,#33242b,#80604a,#251b24);
+  clip-path: polygon(25% 0,75% 0,100% 100%,0 100%);
+}
+
+.avatar-cloak {
+  z-index: 6;
+  top: 105px;
+  left: 19px;
+  width: 142px;
+  height: 145px;
+  background: linear-gradient(110deg,#160f18,#522b35,#160f18);
+  clip-path: polygon(35% 0,65% 0,100% 100%,0 100%);
+  opacity: .95;
+}
+
+.avatar-helm,
+.avatar-weapon {
+  z-index: 7;
+}
+
+.tone-1 .avatar-face { background:#d6a47e; }
+.tone-2 .avatar-face { background:#f0c9a5; }
+.tone-3 .avatar-face { background:#a96e4c; }
+.tone-4 .avatar-face { background:#75462f; }
+
+.hc-1 .avatar-hair { background:#171316; }
+.hc-2 .avatar-hair { background:#59331f; }
+.hc-3 .avatar-hair { background:#b9b7bb; }
+
+.hair-2 .avatar-hair {
+  height: 105px;
+  border-radius: 50% 50% 25% 25%;
+}
+
+.hair-3 .avatar-hair {
+  border-radius: 45% 60% 35% 40%;
+  height: 60px;
+}
+
+.outfit-1 .avatar-cloak {
+  background: linear-gradient(110deg,#17121a,#69434a,#17121a);
+}
+
+.outfit-2 .avatar-cloak {
+  background: linear-gradient(110deg,#252b32,#687078,#252b32);
+}
+
+.outfit-3 .avatar-cloak {
+  background: linear-gradient(110deg,#35131e,#9a3442,#35131e);
+}
+
+.avatar-caption {
+  position: absolute;
+  z-index: 8;
+  right: 15px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
