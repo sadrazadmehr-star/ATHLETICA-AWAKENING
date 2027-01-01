@@ -1,4 +1,4 @@
-const CACHE = "athletica-awakening-v07";
+const CACHE = "athletica-awakening-v08";
 const FILES = ["./","./index.html","./styles.css","./upgrade.css","./app.js","./manifest.webmanifest","./awakening-hero.webp"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
