@@ -80,11 +80,29 @@ if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addE
 // ATHLETICA - TRAINING PROFILE
 // =================================
 
-state.trainingProfile = {
-  experience: "beginner",
-  equipment: "none",
-  ...(state.trainingProfile || {})
-};
+$("save-training-profile").addEventListener("click", () => {
+  state.trainingProfile.experience =
+    $("training-experience").value;
+
+  state.trainingProfile.equipment =
+    $("training-equipment").value;
+
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+
+    renderTrainingProfile();
+
+    setText(
+      "training-profile-summary",
+      "مشخصات تمرینی با موفقیت ذخیره شد."
+    );
+  } catch (error) {
+    setText(
+      "training-profile-summary",
+      "ذخیره‌سازی ناموفق بود."
+    );
+  }
+});
 
 function renderTrainingProfile() {
   const experience = $("training-experience");
