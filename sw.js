@@ -1,4 +1,4 @@
-const CACHE = "athletica-awakening-v09";
+const CACHE = "athletica-awakening-v10";
 
 const FILES = [
   "./",
