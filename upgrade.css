@@ -489,3 +489,236 @@ main{padding:19px 15px}
     height: 315px;
   }
 }
+
+/* =========================================
+   CHARACTER CREATOR - EXPANDED OPTIONS
+========================================= */
+
+/* 8 رنگ پوست */
+
+.tone-1 .skin { fill: #c58d68; }
+.tone-2 .skin { fill: #edc29c; }
+.tone-3 .skin { fill: #a96c4e; }
+.tone-4 .skin { fill: #75462f; }
+.tone-5 .skin { fill: #8b573c; }
+.tone-6 .skin { fill: #623c2e; }
+.tone-7 .skin { fill: #492b24; }
+.tone-8 .skin { fill: #321e1b; }
+
+/* 12 رنگ مو */
+
+.hc-1 .hair, .hc-1 .hair-extra {
+  fill: #171318;
+  stroke: #08070b;
+}
+
+.hc-2 .hair, .hc-2 .hair-extra {
+  fill: #59351f;
+  stroke: #24140d;
+}
+
+.hc-3 .hair, .hc-3 .hair-extra {
+  fill: #b9b9c1;
+  stroke: #66616c;
+}
+
+.hc-4 .hair, .hc-4 .hair-extra {
+  fill: #d6b36b;
+  stroke: #80602d;
+}
+
+.hc-5 .hair, .hc-5 .hair-extra {
+  fill: #eee8dc;
+  stroke: #aaa39a;
+}
+
+.hc-6 .hair, .hc-6 .hair-extra {
+  fill: #9d3038;
+  stroke: #55151d;
+}
+
+.hc-7 .hair, .hc-7 .hair-extra {
+  fill: #315f9a;
+  stroke: #172e55;
+}
+
+.hc-8 .hair, .hc-8 .hair-extra {
+  fill: #39744b;
+  stroke: #193d29;
+}
+
+.hc-9 .hair, .hc-9 .hair-extra {
+  fill: #76509b;
+  stroke: #38234e;
+}
+
+.hc-10 .hair, .hc-10 .hair-extra {
+  fill: #77777c;
+  stroke: #414148;
+}
+
+.hc-11 .hair, .hc-11 .hair-extra {
+  fill: #bd7045;
+  stroke: #713a24;
+}
+
+.hc-12 .hair, .hc-12 .hair-extra {
+  fill: #682638;
+  stroke: #35121e;
+}
+
+/* 10 مدل مو */
+
+.hair-1 .hair {
+  transform: scale(1);
+}
+
+.hair-1 .hair-extra {
+  transform: scale(1);
+}
+
+.hair-2 .hair {
+  transform: scaleY(1.12);
+}
+
+.hair-2 .hair-extra {
+  transform: scaleY(1.35);
+}
+
+.hair-3 .hair {
+  transform: scaleX(1.12) rotate(-3deg);
+}
+
+.hair-3 .hair-extra {
+  transform: scaleX(1.13) rotate(3deg);
+}
+
+.hair-4 .hair {
+  transform: scale(1.12, 1.08) rotate(-4deg);
+}
+
+.hair-4 .hair-extra {
+  transform: scale(1.18, 1.35);
+}
+
+.hair-5 .hair {
+  transform: scale(1.05, 1.12);
+}
+
+.hair-5 .hair-extra {
+  transform: scale(1.12, 1.25) translateY(5px);
+}
+
+.hair-6 .hair {
+  transform: scaleX(1.18) scaleY(1.08);
+}
+
+.hair-6 .hair-extra {
+  transform: scale(1.2, 1.18);
+}
+
+.hair-7 .hair {
+  transform: scale(1.12, 1.08);
+}
+
+.hair-7 .hair-extra {
+  transform: scale(1.18, 1.1);
+}
+
+.hair-8 .hair {
+  transform: scaleX(1.08) rotate(7deg);
+}
+
+.hair-8 .hair-extra {
+  transform: scaleX(1.12) rotate(-5deg);
+}
+
+.hair-9 .hair {
+  transform: scale(1.18, 1.12) rotate(-7deg);
+}
+
+.hair-9 .hair-extra {
+  transform: scale(1.2, 1.2) rotate(5deg);
+}
+
+.hair-10 .hair {
+  transform: scale(1.05, .82);
+}
+
+.hair-10 .hair-extra {
+  transform: scale(1.08, .85);
+}
+
+/* 10 لباس */
+
+.outfit-1 .cape {
+  fill: #30212b;
+  stroke: #b18b5e;
+}
+
+.outfit-2 .cape {
+  fill: #424950;
+  stroke: #c0a77c;
+}
+
+.outfit-3 .cape {
+  fill: #752b3a;
+  stroke: #d2a66e;
+}
+
+.outfit-4 .cape {
+  fill: #171a22;
+  stroke: #777d8b;
+}
+
+.outfit-5 .cape {
+  fill: #384638;
+  stroke: #a6a17a;
+}
+
+.outfit-6 .cape {
+  fill: #78603c;
+  stroke: #e0c58a;
+}
+
+.outfit-7 .cape {
+  fill: #51404a;
+  stroke: #c4a5a0;
+}
+
+.outfit-8 .cape {
+  fill: #343d49;
+  stroke: #a6b0bc;
+}
+
+.outfit-9 .cape {
+  fill: #34234e;
+  stroke: #b69bd5;
+}
+
+.outfit-10 .cape {
+  fill: #77716a;
+  stroke: #ded0b2;
+}
+
+/* هماهنگی جنسیت ظاهری با نمایش مو */
+
+.gender-feminine .hair {
+  transform-origin: 130px 65px;
+}
+
+.gender-neutral .hair {
+  transform-origin: 130px 65px;
+}
+
+/* انتقال نرم تغییرات */
+
+.avatar-art .hair,
+.avatar-art .hair-extra,
+.avatar-art .cape,
+.avatar-art .skin {
+  transition:
+    fill .25s ease,
+    stroke .25s ease,
+    transform .25s ease;
+}
