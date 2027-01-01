@@ -8,7 +8,7 @@
   <meta name="description" content="ATHLETICA: AWAKENING">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="upgrade.css?v=4">
+  <link rel="stylesheet" href="upgrade.css?v=5">
   <title>ATHLETICA: AWAKENING</title>
 </head>
 <body>
@@ -91,7 +91,6 @@
   </button>
 </section>
 
-
 <section class="screen" id="screen-training">
   <div class="page-hero training-hero">
     <p class="eyebrow">TRAINING GROUNDS · 01</p>
@@ -121,7 +120,6 @@
         <small>۶ تا ۱۰ تکرار · پاها</small>
       </div>
     </article>
-
     <article class="move">
       <div class="move-art art-two"><span>02</span><b>拳</b><i>CHEST</i></div>
       <div class="move-info">
@@ -130,7 +128,6 @@
         <small>۶ تا ۱۰ تکرار · سینه و بازو</small>
       </div>
     </article>
-
     <article class="move">
       <div class="move-art art-three"><span>03</span><b>月</b><i>CORE</i></div>
       <div class="move-info">
@@ -139,7 +136,6 @@
         <small>۸ تا ۱۲ تکرار · باسن</small>
       </div>
     </article>
-
     <article class="move">
       <div class="move-art art-four"><span>04</span><b>風</b><i>BALANCE</i></div>
       <div class="move-info">
@@ -160,7 +156,6 @@
     <span><b>ثبت جلسه تمرین</b><small>فقط فعالیتی را ثبت کن که انجام داده‌ای</small></span>
   </button>
 </section>
-
 
 <section class="screen" id="screen-world">
   <div class="page-hero world-hero">
@@ -213,7 +208,6 @@
   </article>
 </section>
 
-
 <section class="screen" id="screen-inventory">
   <div class="page-hero">
     <p class="eyebrow">RELICS & EQUIPMENT</p>
@@ -232,7 +226,6 @@
   <div class="section-title"><div><small>YOUR COLLECTION</small><h2>مجموعه تجهیزات</h2></div></div>
   <div id="equipment-list" class="equipment-list"></div>
 </section>
-
 
 <section class="screen" id="screen-character">
   <div class="page-hero">
@@ -288,8 +281,19 @@
           <path d="M111 103 L120 103 M140 103 L149 103" stroke="#231c1c" stroke-width="4" stroke-linecap="round"/>
           <path d="M126 124 L133 124" stroke="#75483d" stroke-width="2" stroke-linecap="round"/>
 
-          <path class="hair" d="M99 91 Q87 65 105 45 Q112 26 139 31 Q168 31 171 57 Q178 75 159 96 L154 72 Q137 84 119 73 L108 95Z" fill="#17151a" stroke="#09090d" stroke-width="3"/>
-          <path class="hair-extra" d="M102 62 Q88 95 98 119 L108 105 L111 76 M157 54 Q176 83 165 117 L153 102 L150 72" fill="#17151a" stroke="#09090d" stroke-width="3"/>
+          <!-- 10 مدل موی مستقل -->
+          <g class="hair-options">
+            <path class="hair-option hair-option-1" d="M99 91 Q87 65 105 45 Q112 26 139 31 Q168 31 171 57 Q178 75 159 96 L154 72 Q137 84 119 73 L108 95Z"/>
+            <path class="hair-option hair-option-2" d="M99 92 Q85 50 110 34 Q145 17 168 43 Q185 68 172 118 L160 143 L153 88 Q130 102 109 83 L106 143 L94 119Z"/>
+            <path class="hair-option hair-option-3" d="M99 91 Q80 70 98 48 Q91 30 119 31 Q131 17 151 34 Q177 28 174 59 Q190 77 160 98 L151 74 Q132 89 116 72Z"/>
+            <path class="hair-option hair-option-4" d="M98 94 Q83 57 104 39 Q119 20 143 29 Q174 30 174 62 Q187 91 174 143 L157 131 L157 78 Q130 95 109 75 L108 137 L91 145Z"/>
+            <path class="hair-option hair-option-5" d="M99 91 Q86 59 106 40 Q124 24 148 32 Q173 38 170 66 Q160 82 144 76 Q132 64 119 76 L108 96Z M160 47 Q190 39 192 63 Q193 83 170 87 L160 72Z"/>
+            <path class="hair-option hair-option-6" d="M99 91 Q84 68 100 47 Q96 27 119 31 Q127 17 142 31 Q160 20 173 43 Q188 62 160 96 L153 73 L143 84 L130 70 L117 82 L108 95Z"/>
+            <path class="hair-option hair-option-7" d="M99 91 Q86 63 104 43 Q112 27 130 32 Q151 22 167 43 Q181 66 159 94 L153 76 Q139 85 128 73 Q116 89 108 96Z"/>
+            <path class="hair-option hair-option-8" d="M99 91 Q86 61 108 41 Q130 22 157 35 Q176 45 171 66 Q151 62 143 75 Q124 79 109 70 L108 96Z"/>
+            <path class="hair-option hair-option-9" d="M99 94 L91 69 L104 58 L96 42 L119 39 L113 25 L137 32 L151 22 L155 39 L176 38 L168 59 L180 72 L159 97 L153 72 L136 87 L119 71 L108 97Z"/>
+            <path class="hair-option hair-option-10" d="M99 91 Q91 67 107 49 Q120 38 140 39 Q158 39 171 55 L160 76 Q141 70 126 77 Q114 82 108 96Z"/>
+          </g>
 
           <path d="M99 139 L130 163 L160 139 L170 154 L153 180 L130 170 L107 180 L90 154Z" fill="#17171d" stroke="#b18a5a" stroke-width="2"/>
           <path d="M119 166 L130 180 L141 166 L136 196 L124 196Z" fill="#b08a5d"/>
@@ -446,7 +450,6 @@
 
 </div>
 
-
 <section class="modal-backdrop" id="session-modal" hidden>
   <div class="modal-card">
     <div class="modal-heading">
@@ -471,7 +474,6 @@
     </button>
   </div>
 </section>
-
 
 <section class="modal-backdrop" id="result-modal" hidden>
   <div class="modal-card result-card">
