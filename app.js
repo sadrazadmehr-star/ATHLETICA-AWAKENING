@@ -10,7 +10,6 @@ const KEY = "athletica-awakening-v3";
 const $ = id => document.getElementById(id);
 
 const fa = n => new Intl.NumberFormat("fa-IR").format(n);
-
 const today = () => new Date().toLocaleDateString("en-CA");
 
 const fresh = {
@@ -30,6 +29,7 @@ const fresh = {
 
   character: {
     name: "مسافر بیداری",
+    gender: "masculine",
     skin: "1",
     hair: "1",
     hairColor: "1",
@@ -176,8 +176,10 @@ function renderTrainingProfile() {
 
   setText(
     "training-profile-summary",
-    "سابقه: " + (experienceNames[state.trainingProfile.experience] || "نامشخص") +
-    " | تجهیزات: " + (equipmentNames[state.trainingProfile.equipment] || "نامشخص")
+    "سابقه: " +
+    (experienceNames[state.trainingProfile.experience] || "نامشخص") +
+    " | تجهیزات: " +
+    (equipmentNames[state.trainingProfile.equipment] || "نامشخص")
   );
 
   const guidance = {
@@ -192,7 +194,6 @@ function renderTrainingProfile() {
   );
 }
 
-/* اتصال مقاوم دکمه ذخیره مشخصات تمرینی */
 document.addEventListener("click", event => {
   const target = event.target;
   if (!(target instanceof Element)) return;
@@ -221,38 +222,61 @@ document.addEventListener("click", event => {
 });
 
 /* =====================================
-   CHARACTER
+   CHARACTER CREATOR
 ===================================== */
 
-function renderAvatar() {
+function getCharacterFromInputs() {
+  return {
+    name: $("character-name")?.value.trim().slice(0, 18) || "مسافر بیداری",
+    gender: $("gender-choice")?.value || "masculine",
+    skin: $("skin-choice")?.value || "1",
+    hair: $("hair-choice")?.value || "1",
+    hairColor: $("hair-color")?.value || "1",
+    outfit: $("outfit-choice")?.value || "1"
+  };
+}
+
+function applyCharacter(character) {
   const avatar = $("avatar-preview");
   if (!avatar) return;
 
-  avatar.className =
-    "avatar-preview" +
-    " tone-" + state.character.skin +
-    " hair-" + state.character.hair +
-    " hc-" + state.character.hairColor +
-    " outfit-" + state.character.outfit;
+  avatar.className = [
+    "avatar-preview",
+    "gender-" + character.gender,
+    "tone-" + character.skin,
+    "hair-" + character.hair,
+    "hc-" + character.hairColor,
+    "outfit-" + character.outfit
+  ].join(" ");
 
-  setText("preview-name", state.character.name);
+  setText("preview-name", character.name);
+}
+
+function renderAvatar() {
+  const character = state.character;
 
   const fields = [
-    ["character-name", "name"],
-    ["skin-choice", "skin"],
-    ["hair-choice", "hair"],
-    ["hair-color", "hairColor"],
-    ["outfit-choice", "outfit"]
+    ["character-name", character.name],
+    ["gender-choice", character.gender],
+    ["skin-choice", character.skin],
+    ["hair-choice", character.hair],
+    ["hair-color", character.hairColor],
+    ["outfit-choice", character.outfit]
   ];
 
-  fields.forEach(([id, key]) => {
+  fields.forEach(([id, value]) => {
     const el = $(id);
-    if (el) el.value = state.character[key];
+    if (el) el.value = value;
   });
+
+  applyCharacter(character);
 }
+
+/* تغییر زنده ظاهر هنگام انتخاب گزینه‌ها */
 
 [
   "character-name",
+  "gender-choice",
   "skin-choice",
   "hair-choice",
   "hair-color",
@@ -262,42 +286,28 @@ function renderAvatar() {
   if (!el) return;
 
   el.addEventListener("input", () => {
-    const character = {
-      name: $("character-name").value.trim() || "مسافر بیداری",
-      skin: $("skin-choice").value,
-      hair: $("hair-choice").value,
-      hairColor: $("hair-color").value,
-      outfit: $("outfit-choice").value
-    };
+    const character = getCharacterFromInputs();
+    applyCharacter(character);
+  });
 
-    const avatar = $("avatar-preview");
-
-    if (avatar) {
-      avatar.className =
-        "avatar-preview tone-" + character.skin +
-        " hair-" + character.hair +
-        " hc-" + character.hairColor +
-        " outfit-" + character.outfit;
-    }
-
-    setText("preview-name", character.name);
+  el.addEventListener("change", () => {
+    const character = getCharacterFromInputs();
+    applyCharacter(character);
   });
 });
+
+/* ذخیره شخصیت */
 
 const saveCharacterButton = $("save-character");
 
 if (saveCharacterButton) {
   saveCharacterButton.addEventListener("click", () => {
-    state.character = {
-      name: $("character-name").value.trim().slice(0, 18) || "مسافر بیداری",
-      skin: $("skin-choice").value,
-      hair: $("hair-choice").value,
-      hairColor: $("hair-color").value,
-      outfit: $("outfit-choice").value
-    };
+    state.character = getCharacterFromInputs();
 
     if (save()) {
       setText("character-message", "ظاهر شخصیت ذخیره شد.");
+    } else {
+      setText("character-message", "ذخیره ظاهر انجام نشد.");
     }
   });
 }
@@ -315,6 +325,7 @@ function renderEquipment() {
   ];
 
   const box = $("gear-slots");
+
   if (box) {
     box.innerHTML = slots.map(([key, label, icon]) => `
       <div class="gear-slot">
@@ -382,11 +393,13 @@ const regions = {
     body: "این منطقه در دسترس است. تمرین‌های پایه را انجام بده و تجربه جمع کن.",
     level: 1
   },
+
   citadel: {
     title: "ارگ متروک · منطقه دوم",
     body: "برای باز شدن این منطقه باید به سطح ۳ برسی.",
     level: 3
   },
+
   shrine: {
     title: "زیارتگاه سپیده‌دم · منطقه سوم",
     body: "این منطقه پس از رسیدن به سطح ۵ در دسترس قرار می‌گیرد.",
@@ -510,6 +523,7 @@ if (saveSessionButton) {
     });
 
     setText("result-xp", "+" + fa(earned) + " XP");
+
     setText(
       "result-detail",
       "تمرین ثبت شد · " + fa(minutes) +
@@ -536,7 +550,9 @@ if (closeResult && resultModal) {
 
 if (resultModal) {
   resultModal.addEventListener("click", event => {
-    if (event.target === resultModal) resultModal.hidden = true;
+    if (event.target === resultModal) {
+      resultModal.hidden = true;
+    }
   });
 }
 
