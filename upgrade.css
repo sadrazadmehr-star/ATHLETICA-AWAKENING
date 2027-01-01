@@ -246,3 +246,246 @@ main{padding:19px 15px}
   main{padding:16px 11px}.intro h1{font-size:24px}.hero-scene{height:255px}
   .move-art{width:88px}.move-info h3{font-size:9px}.top-right{font-size:8px}
 }
+/* =========================================
+   ATHLETICA AWAKENING
+   CHARACTER CREATOR VISUAL UPGRADE
+========================================= */
+
+/* فضای نمایش شخصیت */
+.avatar-stage {
+  height: 390px;
+  min-height: 390px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, #81505a 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 100%, #49313a 0%, transparent 55%),
+    linear-gradient(180deg, #241720, #100d13 85%);
+}
+
+/* نور و تزئینات پشت شخصیت */
+.avatar-stage::before {
+  width: 270px;
+  height: 270px;
+  border: 1px solid #d6b77b66;
+  box-shadow:
+    0 0 0 14px #d6b77b0b,
+    0 0 0 30px #d6b77b08,
+    0 0 45px #d6b77b25;
+}
+
+.avatar-stage::after {
+  content: "";
+  position: absolute;
+  bottom: 35px;
+  width: 230px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0009;
+  filter: blur(12px);
+}
+
+/* تصویر تمام قد */
+.avatar-preview {
+  position: relative;
+  z-index: 2;
+  width: 230px;
+  height: 345px;
+  flex: none;
+  transform: none;
+  isolation: isolate;
+}
+
+.avatar-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* رنگ پوست */
+.tone-1 .skin {
+  fill: #c58d68;
+}
+
+.tone-2 .skin {
+  fill: #edc29c;
+}
+
+.tone-3 .skin {
+  fill: #a96c4e;
+}
+
+.tone-4 .skin {
+  fill: #75462f;
+}
+
+/* رنگ مو */
+.hc-1 .hair,
+.hc-1 .hair-extra {
+  fill: #171318;
+  stroke: #08070b;
+}
+
+.hc-2 .hair,
+.hc-2 .hair-extra {
+  fill: #59351f;
+  stroke: #24140d;
+}
+
+.hc-3 .hair,
+.hc-3 .hair-extra {
+  fill: #b9b9c1;
+  stroke: #66616c;
+}
+
+/* مدل موی کوتاه */
+.hair-1 .hair {
+  transform-origin: 130px 65px;
+  transform: scale(1);
+}
+
+.hair-1 .hair-extra {
+  transform-origin: 130px 85px;
+  transform: scale(1);
+}
+
+/* مدل موی بلند */
+.hair-2 .hair {
+  transform-origin: 130px 65px;
+  transform: scaleY(1.12);
+}
+
+.hair-2 .hair-extra {
+  transform-origin: 130px 85px;
+  transform: scaleY(1.35);
+}
+
+/* مدل موی موج‌دار */
+.hair-3 .hair {
+  transform-origin: 130px 65px;
+  transform: scaleX(1.12) rotate(-3deg);
+}
+
+.hair-3 .hair-extra {
+  transform-origin: 130px 85px;
+  transform: scaleX(1.13) rotate(3deg);
+}
+
+/* لباس اول: شنل مسافر */
+.outfit-1 .cape {
+  fill: #30212b;
+  stroke: #b18b5e;
+}
+
+/* لباس دوم: نگهبان */
+.outfit-2 .cape {
+  fill: #424950;
+  stroke: #c0a77c;
+}
+
+/* لباس سوم: ردای سرخ */
+.outfit-3 .cape {
+  fill: #752b3a;
+  stroke: #d2a66e;
+}
+
+/* خطوط و جزئیات شنل */
+.avatar-art .cape {
+  transition: fill 0.25s ease;
+}
+
+/* نام شخصیت */
+.avatar-caption {
+  z-index: 5;
+  right: 15px;
+  bottom: 12px;
+  padding: 8px 12px;
+  border-right: 2px solid #d5b477;
+  background: linear-gradient(90deg, transparent, #100c12cc);
+}
+
+.avatar-caption b {
+  color: #f3e4c9;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* بخش انتخاب ظاهر */
+.builder-fields {
+  padding: 18px;
+  gap: 14px;
+  background: linear-gradient(180deg, #211820, #151117);
+}
+
+.builder-fields label {
+  gap: 8px;
+  color: #e8d3ad;
+  font-size: 11px;
+}
+
+.builder-fields input,
+.builder-fields select {
+  min-height: 44px;
+  border: 1px solid #806044;
+  border-radius: 2px;
+  background: #100d12;
+  color: #f5eee8;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.builder-fields input:focus,
+.builder-fields select:focus {
+  outline: 1px solid #d5b477;
+  border-color: #d5b477;
+}
+
+/* دکمه ذخیره ظاهر */
+#save-character {
+  margin-top: 8px;
+}
+
+/* پیام ذخیره */
+#character-message {
+  min-height: 18px;
+  text-align: center;
+  color: #c9b78f;
+}
+
+/* مشخصات تمرینی */
+.training-profile {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #806044;
+  background: linear-gradient(145deg, #261c25, #141117);
+}
+
+.training-profile select {
+  min-height: 44px;
+  border: 1px solid #806044;
+  background: #100d12;
+  color: #f5eee8;
+  padding: 10px;
+}
+
+.training-profile .main-action {
+  margin-top: 16px;
+}
+
+/* نمایش بهتر در گوشی */
+@media (max-width: 420px) {
+  .avatar-stage {
+    height: 365px;
+    min-height: 365px;
+  }
+
+  .avatar-preview {
+    width: 210px;
+    height: 315px;
+  }
+}
