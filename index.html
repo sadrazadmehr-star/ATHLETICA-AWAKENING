@@ -1,98 +1,357 @@
+
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100d12"><meta name="description" content="ATHLETICA: AWAKENING — تمرین واقعی در جهانی فانتزی">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="upgrade.css">
-<title>ATHLETICA: AWAKENING</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100d12">
+  <meta name="description" content="ATHLETICA: AWAKENING">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="upgrade.css">
+  <title>ATHLETICA: AWAKENING</title>
 </head>
+
 <body>
-<div class="grain"></div><div class="app-shell">
-<header class="topbar"><div class="brand-seal">A</div><div class="brand"><b>ATHLETICA</b><small>THE AWAKENING</small></div><div class="top-right"><span class="live-dot"></span><span>فصل اول · بیداری</span></div></header>
+<div class="grain"></div>
+<div class="app-shell">
+
+<header class="topbar">
+  <div class="brand-seal">A</div>
+  <div class="brand">
+    <b>ATHLETICA</b>
+    <small>THE AWAKENING</small>
+  </div>
+  <div class="top-right">
+    <span class="live-dot"></span>
+    <span>فصل اول · بیداری</span>
+  </div>
+</header>
+
 <main>
+
 <section class="screen active" id="screen-home">
-<div class="intro"><div><p class="eyebrow">THE JOURNEY BEGINS</p><h1>افسانه‌ات را<br><em>از نو بساز.</em></h1><p class="intro-sub">هر تمرین، قدمی به سوی بیداری قهرمان درون توست.</p></div><div class="rank-stamp"><span>RANK</span><b>Ⅰ</b><small>نوآموز</small></div></div>
-<article class="hero-scene"><img src="awakening-hero.webp" alt="قهرمان شنل‌پوش در برابر قلعه‌ای زیر ماه سرخ"><div class="scene-vignette"></div><div class="scene-top"><span>✦ CHAPTER 01</span><span>THE SILENT REALM</span></div><div class="scene-bottom"><small>سرزمین‌های فراموش‌شده</small><h2>بیداری آغاز می‌شود</h2><p>راهی که پیش رو داری، با یک قدم شروع می‌شود.</p></div><div class="scene-corner">✧</div></article>
-<div class="level-panel"><div class="level-emblem"><span>LV</span><b id="level">01</b></div><div class="level-main"><div class="level-line"><b id="home-player-name">مسافر بیداری</b><span id="xp-label">۰ / ۱۰۰ XP</span></div><div class="xp-track"><i id="xp-bar"></i></div><small>قدرت با استمرار ساخته می‌شود.</small></div></div>
-<div class="section-title"><div><small>YOUR RECORD</small><h2>ردپای ماجراجویی</h2></div><span class="ornament">✦ ━━━ ✦</span></div>
-<div class="stats"><div class="stat"><span class="stat-icon">⚔</span><b id="sessions">۰</b><small>جلسه تمرین</small></div><div class="stat"><span class="stat-icon">◷</span><b id="minutes">۰</b><small>دقیقه فعالیت</small></div><div class="stat"><span class="stat-icon">✧</span><b id="streak">۰</b><small>روز استمرار</small></div></div>
-<article class="quest"><div class="quest-heading"><span>✦ مأموریت روزانه</span><b id="quest-reward">+۳۰ XP</b></div><h3>شعله نخست</h3><p>یک جلسه تمرین متناسب با توان امروزت انجام بده.</p><div class="quest-progress"><span>پیشرفت مأموریت</span><b id="quest-progress">۰٪</b></div><div class="quest-track"><i id="quest-bar"></i></div></article>
-<div class="section-title"><div><small>DESTINATION</small><h2>فراخوان سرزمین خاموش</h2></div><button class="link-btn" data-go="world">نقشه جهان ←</button></div>
-<button class="region-teaser" data-go="world"><span class="region-shade"></span><span class="region-copy"><small>REGION 01 · AVAILABLE</small><b>THE SILENT WOODS</b><em>جنگل خاموش</em></span><span class="region-mark">♜</span></button>
-<button class="main-action" data-go="training"><span class="action-icon">▶</span><span><b>ورود به میدان تمرین</b><small>تمرین واقعی · دریافت تجربه</small></span><span class="action-arrow">←</span></button>
-</section>
-<section class="screen" id="screen-training">
-<div class="page-hero training-hero"><p class="eyebrow">TRAINING GROUNDS · 01</p><h1>میدان تمرین</h1><p>با کنترل و آرامش شروع کن؛ استراحت هم بخشی از تمرین است.</p></div>
-<div class="training-callout"><span class="callout-icon">⚔</span><div><b>آماده‌سازی قهرمان</b><small>۳ تا ۵ دقیقه گرم‌کردن آرام</small></div><span class="tag">پیشنهادی</span></div>
-<div class="section-title"><div><small>FOUNDATION ROUTINE</small><h2>آیین پایه خانگی</h2></div><span class="tiny-note">۴ حرکت</span></div><p class="muted">هر حرکت را با کنترل انجام بده. استراحت بین حرکت‌ها کاملاً مجاز است.</p>
-<div class="moves">
-<article class="move"><div class="move-art art-one"><span>01</span><b>立</b><i>LEGS</i></div><div class="move-info"><div><h3>نشستن و برخاستن از صندلی</h3><span class="level-tag">آسان</span></div><p>صندلی پشت سرت باشد؛ آرام بنشین و با کنترل بلند شو.</p><small>۶ تا ۱۰ تکرار · پاها</small></div></article>
-<article class="move"><div class="move-art art-two"><span>02</span><b>拳</b><i>CHEST</i></div><div class="move-info"><div><h3>شنا روی دیوار</h3><span class="level-tag">آسان</span></div><p>دست‌ها روی دیوار، بدن صاف؛ آرنج‌ها را آرام خم و باز کن.</p><small>۶ تا ۱۰ تکرار · سینه و بازو</small></div></article>
-<article class="move"><div class="move-art art-three"><span>03</span><b>月</b><i>CORE</i></div><div class="move-info"><div><h3>پل باسن</h3><span class="level-tag">آسان</span></div><p>به پشت دراز بکش، زانوها خم؛ لگن را آرام بالا بیاور.</p><small>۸ تا ۱۲ تکرار · باسن</small></div></article>
-<article class="move"><div class="move-art art-four"><span>04</span><b>風</b><i>BALANCE</i></div><div class="move-info"><div><h3>دست و پای مخالف</h3><span class="level-tag">آسان</span></div><p>چهاردست‌وپا؛ دست و پای مخالف را بدون چرخش کمر دراز کن.</p><small>۴ تا ۶ تکرار هر سمت · تعادل</small></div></article>
-</div>
-<aside class="safety"><b>✧ یادآوری نگهبان</b><p>حرکت‌ها باید کنترل‌شده و بدون درد باشند. نفس را حبس نکن. اگر درد یا سرگیجه داشتی، تمرین را متوقف کن.</p></aside>
-<button class="main-action" id="open-session"><span class="action-icon">✓</span><span><b>ثبت جلسه تمرین</b><small>فقط فعالیتی را ثبت کن که انجام داده‌ای</small></span></button>
-</section>
-<section class="screen" id="screen-world">
-<div class="page-hero world-hero"><p class="eyebrow">ATLAS OF THE FORGOTTEN</p><h1>جهان بیداری</h1><p>روی منطقه‌های در دسترس بزن تا جزئیاتشان را ببینی.</p></div>
-<div class="atlas" id="interactive-atlas"><div class="atlas-sky"></div><div class="atlas-label">THE AWAKENED LANDS</div><div class="atlas-route"></div><button class="atlas-node n1" data-region="woods">✦<small>01</small></button><button class="atlas-node n2" data-region="citadel">♜<small>02</small></button><button class="atlas-node n3" data-region="shrine">◇<small>03</small></button><div class="atlas-caption">نقشه سرزمین‌های شناخته‌شده</div></div>
-<div id="region-detail" class="region-detail"><b>جنگل خاموش · منطقه آغازین</b><p>نخستین سرزمین برای ساختن پایه‌های قدرت و استمرار.</p><span class="tag open-tag">در دسترس</span></div>
-<article class="realm realm-open"><div class="realm-art forest"><span class="tree t1">♠</span><span class="tree t2">♠</span><span class="tower">♜</span><div class="realm-art-title">SILENT WOODS</div></div><div class="realm-body"><div class="realm-meta"><span class="tag open-tag">در دسترس</span><small>REGION 01</small></div><h2>The Silent Woods</h2><h3>جنگل خاموش</h3><p>نخستین سرزمین؛ جایی برای ساختن پایه‌های قدرت و استمرار.</p><div class="realm-tags"><span>منطقه آغازین</span><span>تمرین پایه</span></div></div></article>
-<article class="realm realm-locked"><div class="realm-art fortress"><div class="realm-art-title">THE FORSAKEN CITADEL</div><span>♜</span></div><div class="realm-body"><div class="realm-meta"><span class="tag">قفل‌شده</span><small>REGION 02</small></div><h2>The Forsaken Citadel</h2><h3>ارگ متروک</h3><p>با پیشرفت در تمرین‌ها، این منطقه در نسخه‌های بعدی باز می‌شود.</p></div></article>
-</section>
-<section class="screen" id="screen-inventory">
-<div class="page-hero"><p class="eyebrow">RELICS & EQUIPMENT</p><h1>کوله‌پشتی</h1><p>تجهیزات را انتخاب کن؛ ظاهر قهرمانت با انتخاب تو تغییر می‌کند.</p></div>
-<div class="inventory-hero"><div class="inventory-sigil">♙</div><div><small>WANDERER'S KIT</small><b id="inventory-player-name">مسافر بیداری</b><span>تجهیزات نمایشی؛ بدون برتری ناعادلانه در تمرین.</span></div></div>
-<div class="section-title"><div><small>EQUIPMENT SLOTS</small><h2>جایگاه تجهیزات</h2></div></div><div class="gear-grid" id="gear-slots"></div>
-<div class="section-title"><div><small>YOUR COLLECTION</small><h2>مجموعه تجهیزات</h2></div></div><div id="equipment-list" class="equipment-list"></div>
-</section>
-<section class="screen" id="screen-character">
-<div class="page-hero"><p class="eyebrow">CHARACTER ARCHIVE</p><h1>شخصیت من</h1><p>ظاهر قهرمانت را بساز و تغییرات را همان لحظه ببین.</p></div>
-<div class="character-builder"><div class="avatar-stage"><div id="avatar-preview" class="avatar-preview tone-1 hair-1 outfit-1"><span class="avatar-hair"></span><span class="avatar-face"><i></i><b></b></span><span class="avatar-body"></span><span class="avatar-cloak"></span><span id="avatar-helm" class="avatar-helm"></span>
-<span id="avatar-weapon" class="avatar-weapon"></span></div><div class="avatar-caption"><small>THE WANDERER</small><b id="preview-name">مسافر بیداری</b></div></div>
-<div class="builder-fields"><label>نام شخصیت<input id="character-name" maxlength="18" placeholder="نام قهرمان"></label><label>رنگ پوست<select id="skin-choice"><option value="1">گندمی روشن</option><option value="2">روشن</option><option value="3">قهوه‌ای</option><option value="4">تیره</option></select></label><label>مدل مو<select id="hair-choice"><option value="1">کوتاه</option><option value="2">بلند</option><option value="3">موج‌دار</option></select></label><label>رنگ مو<select id="hair-color"><option value="1">مشکی</option><option value="2">قهوه‌ای</option><option value="3">نقره‌ای</option></select></label><label>لباس<select id="outfit-choice"><option value="1">شنل مسافر</option><option value="2">لباس نگهبان</option><option value="3">ردای سرخ</option></select></label><button id="save-character" class="main-action"><span class="action-icon">✓</span><span><b>ذخیره ظاهر شخصیت</b><small>انتخاب‌ها روی همین دستگاه ذخیره می‌شوند</small></span></button><p id="character-message" class="form-message"></p></div></div>
-<div class="training-profile">
-  <div class="section-title">
+  <div class="intro">
     <div>
-      <small>TRAINING PROFILE</small>
-      <h2>مشخصات تمرینی</h2>
+      <p class="eyebrow">THE JOURNEY BEGINS</p>
+      <h1>افسانه‌ات را<br><em>از نو بساز.</em></h1>
+      <p class="intro-sub">هر تمرین، قدمی به سوی بیداری قهرمان درون توست.</p>
+    </div>
+    <div class="rank-stamp">
+      <span>RANK</span><b>Ⅰ</b><small>نوآموز</small>
     </div>
   </div>
 
-  <label>
-    سابقه تمرین
-    <select id="training-experience">
-      <option value="beginner">تازه‌کار</option>
-      <option value="returning">بازگشت به تمرین</option>
-      <option value="regular">تمرین منظم</option>
-    </select>
-  </label>
+  <article class="hero-scene">
+    <img src="awakening-hero.webp" alt="قهرمان شنل‌پوش">
+    <div class="scene-vignette"></div>
+    <div class="scene-top">
+      <span>✦ CHAPTER 01</span><span>THE SILENT REALM</span>
+    </div>
+    <div class="scene-bottom">
+      <small>سرزمین‌های فراموش‌شده</small>
+      <h2>بیداری آغاز می‌شود</h2>
+      <p>راهی که پیش رو داری، با یک قدم شروع می‌شود.</p>
+    </div>
+    <div class="scene-corner">✧</div>
+  </article>
 
-  <label>
-    تجهیزات در دسترس
-    <select id="training-equipment">
-      <option value="none">بدون تجهیزات</option>
-      <option value="band">کش ورزشی</option>
-      <option value="bodyweight">تمرین با وزن بدن</option>
-    </select>
-  </label>
+  <div class="level-panel">
+    <div class="level-emblem"><span>LV</span><b id="level">01</b></div>
+    <div class="level-main">
+      <div class="level-line">
+        <b id="home-player-name">مسافر بیداری</b>
+        <span id="xp-label">۰ / ۱۰۰ XP</span>
+      </div>
+      <div class="xp-track"><i id="xp-bar"></i></div>
+      <small>قدرت با استمرار ساخته می‌شود.</small>
+    </div>
+  </div>
 
-  <button id="save-training-profile" class="main-action">
-    <span class="action-icon">✓</span>
-    <span><b>ذخیره مشخصات تمرینی</b></span>
+  <div class="section-title">
+    <div><small>YOUR RECORD</small><h2>ردپای ماجراجویی</h2></div>
+    <span class="ornament">✦ ━━━ ✦</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-icon">⚔</span><b id="sessions">۰</b><small>جلسه تمرین</small></div>
+    <div class="stat"><span class="stat-icon">◷</span><b id="minutes">۰</b><small>دقیقه فعالیت</small></div>
+    <div class="stat"><span class="stat-icon">✧</span><b id="streak">۰</b><small>روز استمرار</small></div>
+  </div>
+
+  <article class="quest">
+    <div class="quest-heading"><span>✦ مأموریت روزانه</span><b id="quest-reward">+۳۰ XP</b></div>
+    <h3>شعله نخست</h3>
+    <p>یک جلسه تمرین متناسب با توان امروزت انجام بده.</p>
+    <div class="quest-progress"><span>پیشرفت مأموریت</span><b id="quest-progress">۰٪</b></div>
+    <div class="quest-track"><i id="quest-bar"></i></div>
+  </article>
+
+  <div class="section-title">
+    <div><small>DESTINATION</small><h2>فراخوان سرزمین خاموش</h2></div>
+    <button class="link-btn" data-go="world">نقشه جهان ←</button>
+  </div>
+
+  <button class="region-teaser" data-go="world">
+    <span class="region-shade"></span>
+    <span class="region-copy"><small>REGION 01 · AVAILABLE</small><b>THE SILENT WOODS</b><em>جنگل خاموش</em></span>
+    <span class="region-mark">♜</span>
   </button>
 
-  <p id="training-profile-summary" class="muted"></p>
-  <p id="training-guidance" class="muted"></p>
-</div><div class="level-panel profile-level"><div class="level-emblem"><span>LV</span><b id="character-level">01</b></div><div class="level-main"><div class="level-line"><b>پیشرفت شخصیت</b><span id="character-xp">۰ / ۱۰۰ XP</span></div><div class="xp-track"><i id="character-xp-bar"></i></div><small>تجربه از فعالیت‌های ثبت‌شده به دست می‌آید.</small></div></div>
-<div class="section-title"><div><small>YOUR CHRONICLE</small><h2>آمار کلی</h2></div></div><div class="profile-stats"><div><small>جلسه‌ها</small><b id="profile-sessions">۰</b></div><div><small>دقایق فعالیت</small><b id="profile-minutes">۰</b></div><div><small>روز استمرار</small><b id="profile-streak">۰</b></div></div>
-<div class="history"><div class="history-head"><h2>آخرین فعالیت‌ها</h2><small>ثبت‌شده روی این دستگاه</small></div><div id="history-list"><p class="muted">هنوز فعالیتی ثبت نشده است.</p></div></div>
+  <button class="main-action" data-go="training">
+    <span class="action-icon">▶</span>
+    <span><b>ورود به میدان تمرین</b><small>تمرین واقعی · دریافت تجربه</small></span>
+    <span class="action-arrow">←</span>
+  </button>
 </section>
+
+<section class="screen" id="screen-training">
+  <div class="page-hero training-hero">
+    <p class="eyebrow">TRAINING GROUNDS · 01</p>
+    <h1>میدان تمرین</h1>
+    <p>با کنترل و آرامش شروع کن؛ استراحت هم بخشی از تمرین است.</p>
+  </div>
+
+  <div class="training-callout">
+    <span class="callout-icon">⚔</span>
+    <div><b>آماده‌سازی قهرمان</b><small>۳ تا ۵ دقیقه گرم‌کردن آرام</small></div>
+    <span class="tag">پیشنهادی</span>
+  </div>
+
+  <div class="section-title">
+    <div><small>FOUNDATION ROUTINE</small><h2>آیین پایه خانگی</h2></div>
+    <span class="tiny-note">۴ حرکت</span>
+  </div>
+
+  <p class="muted">هر حرکت را با کنترل انجام بده. استراحت بین حرکت‌ها کاملاً مجاز است.</p>
+
+  <div class="moves">
+    <article class="move">
+      <div class="move-art art-one"><span>01</span><b>立</b><i>LEGS</i></div>
+      <div class="move-info"><div><h3>نشستن و برخاستن از صندلی</h3><span class="level-tag">آسان</span></div><p>صندلی پشت سرت باشد؛ آرام بنشین و با کنترل بلند شو.</p><small>۶ تا ۱۰ تکرار · پاها</small></div>
+    </article>
+    <article class="move">
+      <div class="move-art art-two"><span>02</span><b>拳</b><i>CHEST</i></div>
+      <div class="move-info"><div><h3>شنا روی دیوار</h3><span class="level-tag">آسان</span></div><p>دست‌ها روی دیوار، بدن صاف؛ آرنج‌ها را آرام خم و باز کن.</p><small>۶ تا ۱۰ تکرار · سینه و بازو</small></div>
+    </article>
+    <article class="move">
+      <div class="move-art art-three"><span>03</span><b>月</b><i>CORE</i></div>
+      <div class="move-info"><div><h3>پل باسن</h3><span class="level-tag">آسان</span></div><p>به پشت دراز بکش، زانوها خم؛ لگن را آرام بالا بیاور.</p><small>۸ تا ۱۲ تکرار · باسن</small></div>
+    </article>
+    <article class="move">
+      <div class="move-art art-four"><span>04</span><b>風</b><i>BALANCE</i></div>
+      <div class="move-info"><div><h3>دست و پای مخالف</h3><span class="level-tag">آسان</span></div><p>چهاردست‌وپا؛ دست و پای مخالف را بدون چرخش کمر دراز کن.</p><small>۴ تا ۶ تکرار هر سمت · تعادل</small></div>
+    </article>
+  </div>
+
+  <aside class="safety">
+    <b>✧ یادآوری نگهبان</b>
+    <p>حرکت‌ها باید کنترل‌شده و بدون درد باشند. نفس را حبس نکن. اگر درد یا سرگیجه داشتی، تمرین را متوقف کن.</p>
+  </aside>
+
+  <button class="main-action" id="open-session">
+    <span class="action-icon">✓</span>
+    <span><b>ثبت جلسه تمرین</b><small>فقط فعالیتی را ثبت کن که انجام داده‌ای</small></span>
+  </button>
+</section>
+
+<section class="screen" id="screen-world">
+  <div class="page-hero world-hero">
+    <p class="eyebrow">ATLAS OF THE FORGOTTEN</p>
+    <h1>جهان بیداری</h1>
+    <p>روی منطقه‌های در دسترس بزن تا جزئیاتشان را ببینی.</p>
+  </div>
+
+  <div class="atlas" id="interactive-atlas">
+    <div class="atlas-sky"></div>
+    <div class="atlas-label">THE AWAKENED LANDS</div>
+    <div class="atlas-route"></div>
+    <button class="atlas-node n1" data-region="woods">✦<small>01</small></button>
+    <button class="atlas-node n2" data-region="citadel">♜<small>02</small></button>
+    <button class="atlas-node n3" data-region="shrine">◇<small>03</small></button>
+    <div class="atlas-caption">نقشه سرزمین‌های شناخته‌شده</div>
+  </div>
+
+  <div id="region-detail" class="region-detail">
+    <b>جنگل خاموش · منطقه آغازین</b>
+    <p>نخستین سرزمین برای ساختن پایه‌های قدرت و استمرار.</p>
+    <span class="tag open-tag">در دسترس</span>
+  </div>
+
+  <article class="realm realm-open">
+    <div class="realm-art forest"><span class="tree t1">♠</span><span class="tree t2">♠</span><span class="tower">♜</span><div class="realm-art-title">SILENT WOODS</div></div>
+    <div class="realm-body">
+      <div class="realm-meta"><span class="tag open-tag">در دسترس</span><small>REGION 01</small></div>
+      <h2>The Silent Woods</h2><h3>جنگل خاموش</h3>
+      <p>نخستین سرزمین؛ جایی برای ساختن پایه‌های قدرت و استمرار.</p>
+      <div class="realm-tags"><span>منطقه آغازین</span><span>تمرین پایه</span></div>
+    </div>
+  </article>
+
+  <article class="realm realm-locked">
+    <div class="realm-art fortress"><div class="realm-art-title">THE FORSAKEN CITADEL</div><span>♜</span></div>
+    <div class="realm-body">
+      <div class="realm-meta"><span class="tag">قفل‌شده</span><small>REGION 02</small></div>
+      <h2>The Forsaken Citadel</h2><h3>ارگ متروک</h3>
+      <p>با پیشرفت در تمرین‌ها، این منطقه در نسخه‌های بعدی باز می‌شود.</p>
+    </div>
+  </article>
+</section>
+
+<section class="screen" id="screen-inventory">
+  <div class="page-hero">
+    <p class="eyebrow">RELICS & EQUIPMENT</p>
+    <h1>کوله‌پشتی</h1>
+    <p>تجهیزات را انتخاب کن؛ ظاهر قهرمانت با انتخاب تو تغییر می‌کند.</p>
+  </div>
+  <div class="inventory-hero">
+    <div class="inventory-sigil">♙</div>
+    <div><small>WANDERER'S KIT</small><b id="inventory-player-name">مسافر بیداری</b><span>تجهیزات نمایشی؛ بدون برتری ناعادلانه در تمرین.</span></div>
+  </div>
+  <div class="section-title"><div><small>EQUIPMENT SLOTS</small><h2>جایگاه تجهیزات</h2></div></div>
+  <div class="gear-grid" id="gear-slots"></div>
+  <div class="section-title"><div><small>YOUR COLLECTION</small><h2>مجموعه تجهیزات</h2></div></div>
+  <div id="equipment-list" class="equipment-list"></div>
+</section>
+
+<section class="screen" id="screen-character">
+  <div class="page-hero">
+    <p class="eyebrow">CHARACTER ARCHIVE</p>
+    <h1>شخصیت من</h1>
+    <p>ظاهر قهرمانت را بساز و تغییرات را همان لحظه ببین.</p>
+  </div>
+
+  <div class="character-builder">
+    <div class="avatar-stage">
+      <div id="avatar-preview" class="avatar-preview tone-1 hair-1 outfit-1">
+        <span class="avatar-hair"></span>
+        <span class="avatar-face"><i></i><b></b></span>
+        <span class="avatar-body"></span>
+        <span class="avatar-cloak"></span>
+        <span id="avatar-helm" class="avatar-helm"></span>
+        <span id="avatar-weapon" class="avatar-weapon"></span>
+      </div>
+      <div class="avatar-caption"><small>THE WANDERER</small><b id="preview-name">مسافر بیداری</b></div>
+    </div>
+
+    <div class="builder-fields">
+      <label>نام شخصیت<input id="character-name" maxlength="18" placeholder="نام قهرمان"></label>
+      <label>رنگ پوست<select id="skin-choice"><option value="1">گندمی روشن</option><option value="2">روشن</option><option value="3">قهوه‌ای</option><option value="4">تیره</option></select></label>
+      <label>مدل مو<select id="hair-choice"><option value="1">کوتاه</option><option value="2">بلند</option><option value="3">موج‌دار</option></select></label>
+      <label>رنگ مو<select id="hair-color"><option value="1">مشکی</option><option value="2">قهوه‌ای</option><option value="3">نقره‌ای</option></select></label>
+      <label>لباس<select id="outfit-choice"><option value="1">شنل مسافر</option><option value="2">لباس نگهبان</option><option value="3">ردای سرخ</option></select></label>
+
+      <button type="button" id="save-character" class="main-action">
+        <span class="action-icon">✓</span>
+        <span><b>ذخیره ظاهر شخصیت</b><small>انتخاب‌ها روی همین دستگاه ذخیره می‌شوند</small></span>
+      </button>
+      <p id="character-message" class="form-message"></p>
+    </div>
+  </div>
+
+  <div class="training-profile">
+    <div class="section-title">
+      <div><small>TRAINING PROFILE</small><h2>مشخصات تمرینی</h2></div>
+    </div>
+
+    <label>
+      سابقه تمرین
+      <select id="training-experience">
+        <option value="beginner">تازه‌کار</option>
+        <option value="returning">بازگشت به تمرین</option>
+        <option value="regular">تمرین منظم</option>
+      </select>
+    </label>
+
+    <label>
+      تجهیزات در دسترس
+      <select id="training-equipment">
+        <option value="none">بدون تجهیزات</option>
+        <option value="band">کش ورزشی</option>
+        <option value="bodyweight">تمرین با وزن بدن</option>
+      </select>
+    </label>
+
+    <button type="button" id="save-training-profile" class="main-action">
+      <span class="action-icon">✓</span>
+      <span><b>ذخیره مشخصات تمرینی</b></span>
+    </button>
+
+    <p id="training-profile-summary" class="muted"></p>
+    <p id="training-guidance" class="muted"></p>
+  </div>
+
+  <div class="level-panel profile-level">
+    <div class="level-emblem"><span>LV</span><b id="character-level">01</b></div>
+    <div class="level-main">
+      <div class="level-line"><b>پیشرفت شخصیت</b><span id="character-xp">۰ / ۱۰۰ XP</span></div>
+      <div class="xp-track"><i id="character-xp-bar"></i></div>
+      <small>تجربه از فعالیت‌های ثبت‌شده به دست می‌آید.</small>
+    </div>
+  </div>
+
+  <div class="section-title"><div><small>YOUR CHRONICLE</small><h2>آمار کلی</h2></div></div>
+  <div class="profile-stats">
+    <div><small>جلسه‌ها</small><b id="profile-sessions">۰</b></div>
+    <div><small>دقایق فعالیت</small><b id="profile-minutes">۰</b></div>
+    <div><small>روز استمرار</small><b id="profile-streak">۰</b></div>
+  </div>
+
+  <div class="history">
+    <div class="history-head"><h2>آخرین فعالیت‌ها</h2><small>ثبت‌شده روی این دستگاه</small></div>
+    <div id="history-list"><p class="muted">هنوز فعالیتی ثبت نشده است.</p></div>
+  </div>
+</section>
+
 </main>
-<nav class="bottom-nav"><button class="nav-item active" data-tab="home"><span>⌂</span><small>خانه</small></button><button class="nav-item" data-tab="training"><span>⚔</span><small>تمرین</small></button><button class="nav-item" data-tab="world"><span>♧</span><small>جهان</small></button><button class="nav-item" data-tab="inventory"><span>▤</span><small>کوله</small></button><button class="nav-item" data-tab="character"><span>♙</span><small>شخصیت</small></button></nav>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-tab="home"><span>⌂</span><small>خانه</small></button>
+  <button class="nav-item" data-tab="training"><span>⚔</span><small>تمرین</small></button>
+  <button class="nav-item" data-tab="world"><span>♧</span><small>جهان</small></button>
+  <button class="nav-item" data-tab="inventory"><span>▤</span><small>کوله</small></button>
+  <button class="nav-item" data-tab="character"><span>♙</span><small>شخصیت</small></button>
+</nav>
+
 </div>
-<section class="modal-backdrop" id="session-modal" hidden><div class="modal-card"><div class="modal-heading"><div><p class="eyebrow">TRAINING SESSION</p><h2>ثبت تمرین انجام‌شده</h2></div><button class="close-button" id="close-session">×</button></div><p class="modal-intro">فقط حرکت‌هایی را انتخاب کن که واقعاً انجام داده‌ای.</p><div class="warmup"><b>گرم‌کردن · ۳ تا ۵ دقیقه</b><small>راه رفتن آرام درجا و حرکت نرم مفاصل</small></div><div class="exercise-list"><label><input class="exercise-check" type="checkbox" value="نشستن و برخاستن از صندلی"><span>نشستن و برخاستن از صندلی<small>۶ تا ۱۰ تکرار</small></span></label><label><input class="exercise-check" type="checkbox" value="شنا روی دیوار"><span>شنا روی دیوار<small>۶ تا ۱۰ تکرار</small></span></label><label><input class="exercise-check" type="checkbox" value="پل باسن"><span>پل باسن<small>۸ تا ۱۲ تکرار</small></span></label><label><input class="exercise-check" type="checkbox" value="دست و پای مخالف"><span>دست و پای مخالف<small>۴ تا ۶ تکرار هر سمت</small></span></label></div><p class="safety-note">با کنترل حرکت کن و استراحت کافی داشته باش.</p><label class="duration-label" for="duration">مدت فعالیت (دقیقه)</label><input id="duration" class="duration-input" type="number" min="1" max="240" value="15"><p id="form-message" class="form-message"></p><button class="main-action" id="save-session"><span class="action-icon">✓</span><span><b>ذخیره جلسه</b><small>۵۰ XP برای جلسه + ۳۰ XP مأموریت روزانه</small></span></button></div></section>
-<section class="modal-backdrop" id="result-modal" hidden><div class="modal-card result-card"><div class="result-emblem">✦</div><p class="eyebrow">SESSION COMPLETE</p><h2>قدم دیگری برداشتی</h2><strong id="result-xp">+۸۰ XP</strong><p id="result-detail"></p><button class="main-action" id="close-result">ادامه</button></div></section>
+
+<section class="modal-backdrop" id="session-modal" hidden>
+  <div class="modal-card">
+    <div class="modal-heading">
+      <div><p class="eyebrow">TRAINING SESSION</p><h2>ثبت تمرین انجام‌شده</h2></div>
+      <button class="close-button" id="close-session">×</button>
+    </div>
+    <p class="modal-intro">فقط حرکت‌هایی را انتخاب کن که واقعاً انجام داده‌ای.</p>
+    <div class="warmup"><b>گرم‌کردن · ۳ تا ۵ دقیقه</b><small>راه رفتن آرام درجا و حرکت نرم مفاصل</small></div>
+    <div class="exercise-list">
+      <label><input class="exercise-check" type="checkbox" value="نشستن و برخاستن از صندلی"><span>نشستن و برخاستن از صندلی<small>۶ تا ۱۰ تکرار</small></span></label>
+      <label><input class="exercise-check" type="checkbox" value="شنا روی دیوار"><span>شنا روی دیوار<small>۶ تا ۱۰ تکرار</small></span></label>
+      <label><input class="exercise-check" type="checkbox" value="پل باسن"><span>پل باسن<small>۸ تا ۱۲ تکرار</small></span></label>
+      <label><input class="exercise-check" type="checkbox" value="دست و پای مخالف"><span>دست و پای مخالف<small>۴ تا ۶ تکرار هر سمت</small></span></label>
+    </div>
+    <p class="safety-note">با کنترل حرکت کن و استراحت کافی داشته باش.</p>
+    <label class="duration-label" for="duration">مدت فعالیت (دقیقه)</label>
+    <input id="duration" class="duration-input" type="number" min="1" max="240" value="15">
+    <p id="form-message" class="form-message"></p>
+    <button class="main-action" id="save-session">
+      <span class="action-icon">✓</span>
+      <span><b>ذخیره جلسه</b><small>۵۰ XP برای جلسه + ۳۰ XP مأموریت روزانه</small></span>
+    </button>
+  </div>
+</section>
+
+<section class="modal-backdrop" id="result-modal" hidden>
+  <div class="modal-card result-card">
+    <div class="result-emblem">✦</div>
+    <p class="eyebrow">SESSION COMPLETE</p>
+    <h2>قدم دیگری برداشتی</h2>
+    <strong id="result-xp">+۸۰ XP</strong>
+    <p id="result-detail"></p>
+    <button class="main-action" id="close-result">ادامه</button>
+  </div>
+</section>
+
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
