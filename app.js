@@ -76,3 +76,66 @@ document.querySelectorAll("[data-region]").forEach(b=>b.addEventListener("click"
 }));
 render();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+// =================================
+// ATHLETICA - TRAINING PROFILE
+// =================================
+
+state.trainingProfile = {
+  experience: "beginner",
+  equipment: "none",
+  ...(state.trainingProfile || {})
+};
+
+function renderTrainingProfile() {
+  const experience = $("training-experience");
+  const equipment = $("training-equipment");
+
+  if (!experience || !equipment) return;
+
+  experience.value = state.trainingProfile.experience;
+  equipment.value = state.trainingProfile.equipment;
+
+  const experienceNames = {
+    beginner: "تازه‌کار",
+    returning: "بازگشت به تمرین",
+    regular: "تمرین منظم"
+  };
+
+  const equipmentNames = {
+    none: "بدون تجهیزات",
+    band: "کش ورزشی",
+    bodyweight: "وزن بدن"
+  };
+
+  setText(
+    "training-profile-summary",
+    `سابقه: ${experienceNames[state.trainingProfile.experience]} | تجهیزات: ${equipmentNames[state.trainingProfile.equipment]}`
+  );
+
+  const guidance = {
+    beginner: "پیشنهاد: با حرکات پایه و آرام شروع کن و بین حرکت‌ها استراحت داشته باش.",
+    returning: "پیشنهاد: به‌تدریج به فعالیت برگرد و به میزان راحتی بدنت توجه کن.",
+    regular: "پیشنهاد: تنوع حرکات و استراحت کافی را در برنامه حفظ کن."
+  };
+
+  setText(
+    "training-guidance",
+    guidance[state.trainingProfile.experience]
+  );
+}
+
+$("save-training-profile").addEventListener("click", () => {
+  state.trainingProfile = {
+    experience: $("training-experience").value,
+    equipment: $("training-equipment").value
+  };
+
+  save();
+
+  setText(
+    "training-profile-summary",
+    "مشخصات تمرینی با موفقیت ذخیره شد."
+  );
+});
+
+renderTrainingProfile();
